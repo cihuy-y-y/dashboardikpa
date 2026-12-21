@@ -21,7 +21,9 @@ Route::get('/', [LandingController::class, 'index'])->name('landing');
 // Halaman informasi: proses pembuatan website dan tim pengembang (tampilan saja)
 Route::view('/tentang-website', 'tentang-website')->name('tentang-website');
 
+// Perlu login: layout halaman ini memakai data user yang sedang login
 Route::get('/peringatan', [PeringatanController::class, 'index'])
+    ->middleware('auth')
     ->name('peringatan');
 // Halaman publik (tanpa login)
 Route::middleware('guest')->group(function () {
