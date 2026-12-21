@@ -7,10 +7,39 @@
    didefinisikan secara inline di dashboard.php.
    ============================================================= */
 
+/* Palet tampilan (hanya warna; tidak memengaruhi data) */
+const WARNA = {
+    navy: '#14325c',
+    aksi: '#1d4f91',
+    teks: '#1a1f2b',
+    teks2: '#5b6472',
+    garis: '#e3e6eb',
+    aspek: ['#14325c', '#5b87c2', '#a9b8cc'],
+    statusA: '#1e7b4f',
+    statusB: '#2c7a8c',
+    statusC: '#94600a',
+    statusD: '#b42318'
+};
+const FONT_UI = '"Public Sans", system-ui, sans-serif';
+
+/* Warna batang mengikuti rentang kategori yang tampil di halaman (A/B/C/D) */
+function warnaStatus(nilai) {
+    const n = Number(nilai);
+    if (n >= 95) return WARNA.statusA;
+    if (n >= 89) return WARNA.statusB;
+    if (n >= 70) return WARNA.statusC;
+    return WARNA.statusD;
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     if (typeof DATA_PERKEMBANGAN === 'undefined') return;
 
     if (typeof window.Chart !== 'undefined') {
+        Chart.defaults.font.family = FONT_UI;
+        Chart.defaults.font.size = 12;
+        Chart.defaults.color = WARNA.teks2;
+        Chart.defaults.borderColor = WARNA.garis;
+
         initChartPerkembangan();
         initChartKontribusiAspek();
         initChartRataIndikator();
@@ -34,19 +63,19 @@ function renderFallbackCharts() {
     }
 
     if (typeof DATA_RATA_INDIKATOR !== 'undefined') {
-        renderFallbackBarChart('chartRataIndikator', DATA_RATA_INDIKATOR.map(function (item) { return item.nama; }), DATA_RATA_INDIKATOR.map(function (item) { return item.rata2; }), '#7c3aed');
+        renderFallbackBarChart('chartRataIndikator', DATA_RATA_INDIKATOR.map(function (item) { return item.nama; }), DATA_RATA_INDIKATOR.map(function (item) { return item.rata2; }), WARNA.aksi);
     }
 
     if (typeof DATA_DISTRIBUSI_NILAI !== 'undefined') {
-        renderFallbackBarChart('chartDistribusiNilai', DATA_DISTRIBUSI_NILAI.label || [], DATA_DISTRIBUSI_NILAI.data || [], '#f5891f');
+        renderFallbackBarChart('chartDistribusiNilai', DATA_DISTRIBUSI_NILAI.label || [], DATA_DISTRIBUSI_NILAI.data || [], WARNA.navy);
     }
 
     if (typeof DATA_TOP10_TERBAIK !== 'undefined') {
-        renderFallbackHorizontalBarChart('chartTop10Terbaik', DATA_TOP10_TERBAIK, '#28a745');
+        renderFallbackHorizontalBarChart('chartTop10Terbaik', DATA_TOP10_TERBAIK, WARNA.statusA);
     }
 
     if (typeof DATA_TOP10_TERBAWAH !== 'undefined') {
-        renderFallbackHorizontalBarChart('chartTop10Terbawah', DATA_TOP10_TERBAWAH, '#dc3545');
+        renderFallbackHorizontalBarChart('chartTop10Terbawah', DATA_TOP10_TERBAWAH, WARNA.statusD);
     }
 }
 
@@ -77,7 +106,7 @@ function renderFallbackLineChart(id, labels, values) {
         return '<span class="chart-fallback__label">' + label + '</span>';
     }).join('');
 
-    host.outerHTML = '<div class="chart-fallback chart-fallback--line"><svg viewBox="0 0 100 100" class="chart-fallback__svg"><polyline points="' + points + '" fill="none" stroke="#1e6fd9" stroke-width="3"></polyline><line x1="8" y1="86" x2="92" y2="86" stroke="#dfe6f0" stroke-width="1"></line></svg><div class="chart-fallback__labels">' + labelsMarkup + '</div></div>';
+    host.outerHTML = '<div class="chart-fallback chart-fallback--line"><svg viewBox="0 0 100 100" class="chart-fallback__svg"><polyline points="' + points + '" fill="none" stroke="' + WARNA.aksi + '" stroke-width="2.5"></polyline><line x1="8" y1="86" x2="92" y2="86" stroke="#dfe6f0" stroke-width="1"></line></svg><div class="chart-fallback__labels">' + labelsMarkup + '</div></div>';
 }
 
 function renderFallbackBarChart(id, labels, values, color) {
@@ -115,7 +144,7 @@ function renderFallbackHorizontalBarChart(id, data, color) {
     const rows = (data || []).map(function (item, index) {
         const value = Number(item.nilai_akhir ?? item.nilai ?? 0);
         const width = Math.max(8, Math.round((value / max) * 100));
-        return '<div class="chart-fallback__bar-row"><div class="chart-fallback__bar-name">' + (item.nama || 'Satker ' + (index + 1)) + '</div><div class="chart-fallback__track"><div class="chart-fallback__fill" style="width:' + width + '%;background:' + color + '"></div></div><div class="chart-fallback__bar-value">' + value + '</div></div>';
+        return '<div class="chart-fallback__bar-row"><div class="chart-fallback__bar-name">' + (item.nama || 'Satker ' + (index + 1)) + '</div><div class="chart-fallback__track"><div class="chart-fallback__fill" style="width:' + width + '%;background:' + warnaStatus(value) + '"></div></div><div class="chart-fallback__bar-value">' + value + '</div></div>';
     }).join('');
 
     host.outerHTML = '<div class="chart-fallback chart-fallback--bars">' + rows + '</div>';
@@ -129,7 +158,7 @@ function renderFallbackDonutChart(id, data) {
     const total = values.reduce(function (sum, value) { return sum + value; }, 0) || 1;
     let offset = 0;
     const segments = (data || []).map(function (item, index) {
-        const color = ['#1e6fd9', '#28a745', '#f5891f'][index] || '#7c3aed';
+        const color = WARNA.aspek[index] || WARNA.teks2;
         const percent = (Number(item.nilai || 0) / total) * 100;
         const dash = (percent / 100) * 251.2;
         const segment = '<circle cx="50" cy="50" r="40" fill="none" stroke="' + color + '" stroke-width="12" stroke-dasharray="' + dash + ' 251.2" stroke-dashoffset="-' + offset + '" transform="rotate(-90 50 50)"></circle>';
@@ -138,7 +167,7 @@ function renderFallbackDonutChart(id, data) {
     }).join('');
 
     const legend = (data || []).map(function (item, index) {
-        const color = ['#1e6fd9', '#28a745', '#f5891f'][index] || '#7c3aed';
+        const color = WARNA.aspek[index] || WARNA.teks2;
         return '<div class="chart-fallback__legend-item"><span class="chart-fallback__dot" style="background:' + color + '"></span><span>' + (item.nama || '') + '</span></div>';
     }).join('');
 
@@ -157,14 +186,14 @@ function initChartPerkembangan() {
             labels: DATA_PERKEMBANGAN.label,
             datasets: [{
                 data: DATA_PERKEMBANGAN.data,
-                borderColor: '#1e6fd9',
-                backgroundColor: 'rgba(30,111,217,.15)',
+                borderColor: WARNA.aksi,
+                backgroundColor: 'rgba(29,79,145,.12)',
                 fill: false,
-                borderWidth: 3,
+                borderWidth: 2.5,
                 tension: 0.35,
                 pointRadius: 5,
                 pointHoverRadius: 7,
-                pointBackgroundColor: '#1e6fd9',
+                pointBackgroundColor: WARNA.aksi,
                 pointBorderColor: '#fff',
                 pointBorderWidth: 2
             }]
@@ -197,10 +226,10 @@ function initChartPerkembangan() {
             scales: {
                 x: {
                     grid: {
-                        display: '#e2e8f0'
+                        display: false
                     },
                     ticks: {
-                        color: '#475569',
+                        color: WARNA.teks2,
                         font: {
                             size: 11
                         }
@@ -211,10 +240,10 @@ function initChartPerkembangan() {
                     max: 100,
                     ticks: {
                         stepSize: 25,
-                        color: '#64748b'
+                        color: WARNA.teks2
                     },
                     grid: {
-                        color: '#e2e8f0'
+                        color: WARNA.garis
                     }
                 }
             }
@@ -230,8 +259,8 @@ function initChartPerkembangan() {
                 ctx.save();
                 meta.data.forEach((point, index) => {
                     // angka di atas titik
-                    ctx.fillStyle = '#334155';
-                    ctx.font = '11px Poppins';
+                    ctx.fillStyle = WARNA.teks;
+                    ctx.font = '600 11px ' + FONT_UI;
                     ctx.textAlign = 'center';
                     ctx.fillText(
                         Number(values[index]).toFixed(2),
@@ -240,8 +269,8 @@ function initChartPerkembangan() {
                     );
                     // label persen di titik terakhir
                     if (index === values.length - 1 && DATA_PERKEMBANGAN.perubahan_label) {
-                        ctx.fillStyle = '#16a34a';
-                        ctx.font = 'bold 12px Poppins';
+                        ctx.fillStyle = (String(DATA_PERKEMBANGAN.perubahan_label).trim().charAt(0) === '-' ? WARNA.statusD : WARNA.statusA);
+                        ctx.font = '700 12px ' + FONT_UI;
                         ctx.fillText(
                             DATA_PERKEMBANGAN.perubahan_label,
                             point.x,
@@ -269,7 +298,7 @@ function initChartRataIndikator() {
             datasets: [{
                 label: 'Rata-rata Nilai',
                 data: DATA_RATA_INDIKATOR.map(i => i.rata2),
-                backgroundColor: '#7c3aed',
+                backgroundColor: WARNA.aksi,
                 borderRadius: 4,
             }]
         },
@@ -296,7 +325,7 @@ function initChartKontribusiAspek() {
             labels: DATA_KONTRIBUSI_ASPEK.map(a => a.nama + ' (' + a.bobot + '%)'),
             datasets: [{
                 data: DATA_KONTRIBUSI_ASPEK.map(a => a.nilai),
-                backgroundColor: ['#1e6fd9', '#28a745', '#f5891f'],
+                backgroundColor: WARNA.aspek,
                 borderWidth: 2,
                 borderColor: '#fff',
             }]
@@ -323,7 +352,7 @@ function initChartDistribusiNilai() {
             datasets: [{
                 label: 'Jumlah Satker',
                 data: DATA_DISTRIBUSI_NILAI.data,
-                backgroundColor: '#f5891f',
+                backgroundColor: WARNA.navy,
                 borderRadius: 4,
             }]
         },
@@ -350,7 +379,7 @@ function initChartTop10Terbaik() {
             datasets: [{
                 label: 'Nilai Akhir',
                 data: DATA_TOP10_TERBAIK.map(s => s.nilai),
-                backgroundColor: '#28a745',
+                backgroundColor: DATA_TOP10_TERBAIK.map(s => warnaStatus(s.nilai)),
                 borderRadius: 4,
             }]
         },
@@ -376,7 +405,7 @@ function initChartTop10Terbawah() {
             datasets: [{
                 label: 'Nilai Akhir',
                 data: DATA_TOP10_TERBAWAH.map(s => s.nilai),
-                backgroundColor: '#dc3545',
+                backgroundColor: DATA_TOP10_TERBAWAH.map(s => warnaStatus(s.nilai)),
                 borderRadius: 4,
             }]
         },

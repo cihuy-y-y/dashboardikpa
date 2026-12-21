@@ -11,13 +11,13 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font: Public Sans (disimpan lokal, lisensi OFL) -->
+    <link rel="preload" href="{{ asset('assets/fonts/public-sans/latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ asset('assets/fonts/public-sans/font.css') }}">
     <!-- Chart.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
     <!-- CSS Custom -->
-    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}?v=16">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
     @stack('styles')
 </head>
@@ -27,24 +27,24 @@
     <!-- ==================== TOP NAVBAR ==================== -->
     <nav class="topbar d-flex align-items-center justify-content-between">
         <div class="d-flex align-items-center gap-3">
-            <button class="btn btn-link text-white d-md-none" id="btnToggleSidebar">
+            <button class="btn btn-link d-md-none p-1" id="btnToggleSidebar" aria-label="Buka menu" aria-controls="sidebar">
                 <i class="bi bi-list fs-3"></i>
             </button>
             <img src="{{ asset('assets/img/log051.png') }}" alt="Logo KPPN" class="topbar-logo">
-            <div>
-                <h1 class="topbar-title mb-0">{{ config('ikpa.name') }}</h1>
+            <div class="topbar-brand d-none d-lg-block">
+                <p class="topbar-title mb-0">{{ config('ikpa.name') }}</p>
                 <small class="topbar-subtitle">{{ config('ikpa.subtitle') }}</small>
             </div>
         </div>
 
-        <div class="d-flex align-items-center gap-4">
+        <div class="d-flex align-items-center gap-3">
             <div class="topbar-date d-none d-sm-flex align-items-center gap-2">
                 <i class="bi bi-calendar3"></i>
                 <span>{{ now()->locale('id')->translatedFormat('d F Y') }}</span>
             </div>
 
             <div class="dropdown">
-                <button class="btn btn-link text-white text-decoration-none dropdown-toggle d-flex align-items-center gap-2"
+                <button class="btn btn-link topbar-user text-decoration-none dropdown-toggle d-flex align-items-center gap-2"
                     type="button" data-bs-toggle="dropdown">
                     <i class="bi bi-person-circle fs-5"></i>
                     <span>{{ ucfirst(auth()->user()->username) }}</span>

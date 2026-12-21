@@ -364,3 +364,28 @@ body {
     .login-card--register .btn-login { height: 3.1rem; font-size: 1.2rem; }
     .field__hint { font-size: .8rem; }
 }
+
+/* =====================================================================
+   Penyederhanaan: tanpa perisai, ikon label, dan pemisah "atau"
+   ===================================================================== */
+.login-card__title { margin: .3rem 0 .2rem; }
+.login-card--register .login-card__title { margin: .2rem 0 .1rem; }
+.login-card__sub { margin-bottom: 1.4rem; text-align: center; font-size: 1.05rem; color: var(--text-muted); }
+.login-card--register .login-card__sub { margin-bottom: 1rem; }
+.field__note { display: block; margin-top: .35rem; font-size: .95rem; color: var(--text-muted); }
+.register-link { margin-top: 1.3rem; }
+.login-card--register .register-link { margin-top: 1rem; }
+.hero__desc { margin-top: 1.4rem; max-width: 34rem; }
+.hero__back {
+    display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.1rem; min-height: 2.75rem;
+    font-size: 1.1rem; font-weight: 600; color: var(--blue); text-decoration: none;
+}
+.hero__back:hover { text-decoration: underline; }
+.hero__back:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: .4rem; }
+
+@media (max-width: 960px) {
+    .login-card__sub { font-size: .92rem; margin-bottom: 1.1rem; }
+    .field__note { font-size: .8rem; }
+    .hero__desc { margin: .9rem auto 0; }
+    .hero__back { font-size: .95rem; margin-top: .5rem; }
+}

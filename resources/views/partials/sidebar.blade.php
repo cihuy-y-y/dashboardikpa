@@ -16,7 +16,7 @@
 @endphp
 
 <aside class="sidebar" id="sidebar">
-    <ul class="sidebar-menu list-unstyled mb-0">
+    <ul class="sidebar-menu list-unstyled mb-0" aria-label="Menu utama">
         @foreach ($menuSidebar as [$icon, $label, $rute])
             <li>
                 <a href="{{ route($rute) }}" class="sidebar-link {{ request()->routeIs($rute) ? 'active' : '' }}">
@@ -26,10 +26,10 @@
             </li>
         @endforeach
 
-        <li>
+        <li class="sidebar-logout">
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="sidebar-link text-warning w-100 border-0 bg-transparent text-start"
+                <button type="submit" class="sidebar-link w-100 border-0 bg-transparent text-start"
                     style="font:inherit;cursor:pointer;">
                     <i class="bi bi-box-arrow-right"></i>
                     <span>Logout</span>

@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="{{ asset('assets/css/login.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('assets/css/login.css') }}?v=3">
 </head>
 <body>
 <div class="stage">
@@ -19,11 +19,8 @@
 
     {{-- Kartu login --}}
     <section class="login-card">
-        <div class="login-card__badge">
-            @include('auth.partials.perisai')
-        </div>
-
-        <h2 class="login-card__title">LOGIN <span>Dashboard IKPA</span></h2>
+        <h2 class="login-card__title">Masuk</h2>
+        <p class="login-card__sub">Gunakan akun petugas Anda.</p>
 
         @if ($errors->any())
             <div class="alert-login">{{ $errors->first() }}</div>
@@ -33,7 +30,7 @@
             @csrf
 
             <div class="field">
-                <label class="field__label" for="username"><i class="bi bi-person-fill"></i> Username</label>
+                <label class="field__label" for="username">Username</label>
                 <div class="field__box">
                     <i class="bi bi-person ico"></i>
                     <input type="text" id="username" name="username" value="{{ old('username') }}"
@@ -42,7 +39,7 @@
             </div>
 
             <div class="field">
-                <label class="field__label" for="password"><i class="bi bi-lock-fill"></i> Password</label>
+                <label class="field__label" for="password">Password</label>
                 <div class="field__box">
                     <i class="bi bi-lock ico"></i>
                     <input type="password" id="password" name="password"
@@ -57,8 +54,6 @@
                 <i class="bi bi-box-arrow-in-right"></i> Login
             </button>
         </form>
-
-        <div class="divider">atau</div>
 
         <p class="register-link">
             Belum punya akun?

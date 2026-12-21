@@ -32,8 +32,28 @@
         });
     }
 
+    // Lensa kaca yang meluncur mengikuti menu aktif (hanya tampilan desktop)
+    if (links) {
+        var lensa = document.createElement('span');
+        lensa.className = 'nav__lensa';
+        lensa.setAttribute('aria-hidden', 'true');
+        links.insertBefore(lensa, links.firstChild);
+        links.classList.add('has-lensa');
+        var geserLensa = function () {
+            var aktif = links.querySelector('a.is-active');
+            if (!aktif || window.innerWidth <= 900) { lensa.style.opacity = '0'; return; }
+            lensa.style.opacity = '1';
+            lensa.style.width = aktif.offsetWidth + 'px';
+            lensa.style.transform = 'translateX(' + aktif.offsetLeft + 'px)';
+        };
+        new MutationObserver(geserLensa).observe(links, { subtree: true, attributes: true, attributeFilter: ['class'] });
+        window.addEventListener('resize', geserLensa);
+        if (document.fonts && document.fonts.ready) { document.fonts.ready.then(geserLensa); }
+        geserLensa();
+    }
+
     // Tandai menu aktif sesuai bagian yang sedang dilihat
-    var sections = ['beranda', 'statistik', 'peringkat', 'daftar', 'tentang']
+    var sections = ['beranda', 'statistik', 'panduan', 'peringkat', 'daftar', 'tentang', 'informasi']
         .map(function (id) { return document.getElementById(id); })
         .filter(Boolean);
     if ('IntersectionObserver' in window) {
@@ -49,6 +69,33 @@
         sections.forEach(function (s) { spy.observe(s); });
     }
 
+    /* ---------- Tab panduan (Satker / Petugas) ---------- */
+    var guideTabs = Array.prototype.slice.call(document.querySelectorAll('.guide__tab'));
+    function pilihPanduan(tab, fokus) {
+        guideTabs.forEach(function (t) {
+            var aktif = t === tab;
+            t.classList.toggle('is-active', aktif);
+            t.setAttribute('aria-selected', aktif ? 'true' : 'false');
+            t.tabIndex = aktif ? 0 : -1;
+            var panel = document.getElementById(t.getAttribute('data-guide'));
+            if (panel) { panel.hidden = !aktif; }
+        });
+        if (fokus) { tab.focus(); }
+    }
+    if (guideTabs.length) {
+        pilihPanduan(guideTabs[0], false);
+        guideTabs.forEach(function (t, i) {
+            t.addEventListener('click', function () { pilihPanduan(t, false); });
+            t.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    var j = (i + (e.key === 'ArrowRight' ? 1 : guideTabs.length - 1)) % guideTabs.length;
+                    pilihPanduan(guideTabs[j], true);
+                }
+            });
+        });
+    }
+
     /* ---------- Animasi muncul saat scroll ---------- */
     var reveals = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) {
@@ -61,7 +108,7 @@
                     rev.unobserve(en.target);
                 }
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
         reveals.forEach(function (el) { rev.observe(el); });
     }
 
@@ -133,7 +180,8 @@
             var b = document.createElement('button');
             b.type = 'button';
             b.innerHTML = label;
-            if (opts && opts.aktif) { b.className = 'is-active'; }
+            if (opts && opts.label) { b.setAttribute('aria-label', opts.label); }
+            if (opts && opts.aktif) { b.className = 'is-active'; b.setAttribute('aria-current', 'page'); }
             if (opts && opts.mati) { b.disabled = true; }
             b.addEventListener('click', function () { state.hal = hal; render(false); scrollKeTabel(); });
             return b;
@@ -164,7 +212,7 @@
             // Tombol halaman (maksimal 7 tombol + titik-titik)
             pagerBtns.innerHTML = '';
             if (jumlahHal > 1) {
-                pagerBtns.appendChild(tombol('<i class="bi bi-chevron-left"></i>', state.hal - 1, { mati: state.hal === 1 }));
+                pagerBtns.appendChild(tombol('<i class="bi bi-chevron-left" aria-hidden="true"></i>', state.hal - 1, { mati: state.hal === 1, label: 'Halaman sebelumnya' }));
                 var daftar = [];
                 for (var i = 1; i <= jumlahHal; i++) {
                     if (i === 1 || i === jumlahHal || Math.abs(i - state.hal) <= 1) { daftar.push(i); }
@@ -177,10 +225,10 @@
                         s.style.cssText = 'align-self:center;padding:0 .3rem';
                         pagerBtns.appendChild(s);
                     } else {
-                        pagerBtns.appendChild(tombol(String(n), n, { aktif: n === state.hal }));
+                        pagerBtns.appendChild(tombol(String(n), n, { aktif: n === state.hal, label: 'Halaman ' + n }));
                     }
                 });
-                pagerBtns.appendChild(tombol('<i class="bi bi-chevron-right"></i>', state.hal + 1, { mati: state.hal === jumlahHal }));
+                pagerBtns.appendChild(tombol('<i class="bi bi-chevron-right" aria-hidden="true"></i>', state.hal + 1, { mati: state.hal === jumlahHal, label: 'Halaman berikutnya' }));
             }
         }
 
@@ -222,5 +270,66 @@
 
         render();
     }
+
+
+    // ---------- Manual book: modal dengan dua versi (video & buku) ----------
+    (function () {
+        var modal = document.getElementById('modalManual');
+        var tombol = document.getElementById('btnManual');
+        if (!modal || !tombol) { return; }
+        var panel = modal.querySelector('.modal__panel');
+        var video = modal.querySelector('video');
+        var frame = modal.querySelector('iframe[data-src]');
+        var tabs = [document.getElementById('tabManualVideo'), document.getElementById('tabManualBuku')];
+        var lastFocus = null;
+
+        function pilih(tab, fokus) {
+            tabs.forEach(function (t) {
+                var aktif = t === tab;
+                t.classList.toggle('is-active', aktif);
+                t.setAttribute('aria-selected', aktif ? 'true' : 'false');
+                t.tabIndex = aktif ? 0 : -1;
+                document.getElementById(t.getAttribute('aria-controls')).hidden = !aktif;
+            });
+            if (tab.id === 'tabManualBuku') {
+                if (video) { video.pause(); }
+                // buku baru dimuat saat pertama kali dibuka agar halaman awal tetap ringan
+                if (frame && !frame.getAttribute('src')) { frame.setAttribute('src', frame.getAttribute('data-src')); }
+            }
+            if (fokus) { tab.focus(); }
+        }
+
+        function buka() {
+            lastFocus = document.activeElement;
+            modal.hidden = false;
+            document.body.classList.add('no-scroll');
+            panel.scrollTop = 0;
+            panel.focus();
+        }
+
+        function tutup() {
+            if (modal.hidden) { return; }
+            modal.hidden = true;
+            if (video) { video.pause(); }
+            document.body.classList.remove('no-scroll');
+            if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+        }
+
+        tombol.addEventListener('click', buka);
+        modal.addEventListener('click', function (e) {
+            if (e.target.closest('[data-tutup-manual]')) { tutup(); }
+        });
+        tabs.forEach(function (t, i) {
+            t.addEventListener('click', function () { pilih(t, false); });
+            t.addEventListener('keydown', function (e) {
+                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') { return; }
+                e.preventDefault();
+                pilih(tabs[(i + 1) % tabs.length], true);
+            });
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !modal.hidden) { e.stopImmediatePropagation(); tutup(); }
+        });
+    })();
 
 })();

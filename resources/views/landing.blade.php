@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="{{ asset('assets/css/landing.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('assets/css/landing.css') }}?v=12">
 </head>
 <body>
 @php
@@ -70,8 +70,10 @@
             <a href="#beranda">Beranda</a>
             <a href="#statistik">Statistik</a>
             <a href="#peringkat">Peringkat</a>
+            <a href="#panduan">Panduan</a>
             <a href="#daftar">Daftar Satker</a>
             <a href="#tentang">Tentang IKPA</a>
+            <a href="#informasi">Informasi</a>
             <div class="nav__actions nav__actions--mobile">
                 @auth
                     <a href="{{ route('beranda') }}" class="btn btn--primary"><i class="bi bi-speedometer2"></i> Dashboard</a>
@@ -99,26 +101,6 @@
 
 {{-- ============================== HERO ============================== --}}
 <section class="hero" id="beranda">
-    <svg class="hero__waves" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-            <linearGradient id="lBright" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#2f8bff"/><stop offset="1" stop-color="#0a55d8"/>
-            </linearGradient>
-            <linearGradient id="lNavy" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#0a4bc4"/><stop offset="1" stop-color="#012a6e"/>
-            </linearGradient>
-            <linearGradient id="lHill" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#9ec9ff" stop-opacity=".9"/><stop offset="1" stop-color="#eef5ff" stop-opacity=".95"/>
-            </linearGradient>
-        </defs>
-        <path d="M900 330 C1050 190 1250 100 1420 108 C1540 114 1640 160 1672 190 L1672 400 Z" fill="url(#lHill)"/>
-        <path d="M900 235 C1000 175 1100 70 1165 0 L1240 0 C1180 85 1090 170 1015 212 Z" fill="#b4d3ff" opacity=".85"/>
-        <path d="M1015 212 C1110 160 1210 70 1285 0 L1545 0 C1430 80 1310 135 1195 172 C1130 192 1070 205 1015 212 Z" fill="url(#lBright)"/>
-        <path d="M1105 190 C1260 130 1430 58 1565 0 L1672 0 L1672 200 C1570 128 1430 108 1305 135 C1225 152 1155 172 1105 190 Z" fill="url(#lNavy)"/>
-    </svg>
-
-    <div class="dots dots--a"></div>
-
     <div class="wrap hero__grid">
         <div class="hero__text reveal">
             <span class="chip"><i class="bi bi-calendar-check-fill"></i> Data Periode {{ $labelPeriode }}</span>
@@ -127,7 +109,6 @@
             <h1 class="hero__title">Dashboard <span>IKPA</span></h1>
             <p class="hero__area"><i class="bi bi-geo-alt-fill"></i> Satuan Kerja Kabupaten Solok</p>
 
-            <p class="hero__tagline">Transparansi <i>&bull;</i> Akuntabilitas <i>&bull;</i> Kinerja Lebih Baik</p>
             <p class="hero__desc">
                 Lihat nilai Indikator Kinerja Pelaksanaan Anggaran (IKPA) satuan kerja Anda,
                 bandingkan dengan target, dan pantau perkembangannya setiap periode.
@@ -153,24 +134,6 @@
 
         <div class="hero__visual reveal">
             <img src="{{ asset('assets/img/login/gedung-kppn.png') }}" alt="Gedung KPPN Solok" class="hero__building">
-
-            <div class="float float--a">
-                <div class="float__icon"><i class="bi bi-graph-up-arrow"></i></div>
-                <div>
-                    <small>Rata-rata IKPA</small>
-                    <strong>{{ $fmt($rataRata) }}</strong>
-                    <em>Target &ge; {{ $target }}</em>
-                </div>
-            </div>
-
-            <div class="float float--b">
-                <div class="float__icon float__icon--green"><i class="bi bi-patch-check-fill"></i></div>
-                <div>
-                    <small>Memenuhi target</small>
-                    <strong>{{ $jumlahMemenuhi }} <span>dari {{ $jumlahSatker }} satker</span></strong>
-                    <div class="mini"><i style="width: {{ $persenMemenuhi }}%"></i></div>
-                </div>
-            </div>
         </div>
     </div>
 </section>
@@ -180,7 +143,6 @@
 <section class="wrap stats" id="statistik">
     <div class="stats__head reveal">
         <div>
-            <span class="eyebrow">Ringkasan</span>
             <h2>Statistik Nilai IKPA</h2>
         </div>
 
@@ -239,39 +201,116 @@
     </div>
 </section>
 
+{{-- ============================ CARA MENGGUNAKAN ============================ --}}
+@php
+    $langkahSatker = [
+        ['bi-search', 'Cari satker Anda', 'Ketik kode atau nama satker di kolom pencarian, lalu tekan <b>Cari Nilai</b>.', '#beranda', 'Ke pencarian'],
+        ['bi-clipboard2-data-fill', 'Buka rincian nilai', 'Klik tombol <b>Rincian</b> untuk melihat nilai tiap indikator, rata-rata satker lain, dan riwayat nilai.', '#daftar', 'Ke daftar satker'],
+        ['bi-rocket-takeoff-fill', 'Ikuti langkah perbaikan', 'Bila nilai di bawah target ' . $target . ', rincian menampilkan indikator yang paling berpengaruh beserta langkahnya.', null, null],
+        ['bi-printer-fill', 'Cetak atau simpan', 'Tekan <b>Cetak</b> di panel rincian untuk mencetak atau menyimpannya sebagai PDF.', null, null],
+        ['bi-chat-dots-fill', 'Tanya Asisten IKPA', 'Masih bingung? Klik tombol <b>Asisten IKPA</b> di pojok kanan bawah dan tulis pertanyaan Anda.', null, null],
+    ];
+    $langkahPetugas = [
+        ['bi-person-plus-fill', 'Daftar akun', 'Isi formulir <b>Daftar Akun</b>. Akun baru menunggu persetujuan Admin sebelum bisa dipakai.', route('register'), 'Daftar akun'],
+        ['bi-box-arrow-in-right', 'Login', 'Setelah disetujui, masuk dengan username dan password Anda.', route('login'), 'Login'],
+        ['bi-file-earmark-arrow-up-fill', 'Upload Excel IKPA', 'Pilih tahun dan bulan (bulan depan belum bisa dipilih). Nama file diakhiri nama bulan, contoh <b>IKPA Desember.xlsx</b>.', null, null],
+        ['bi-pie-chart-fill', 'Pantau Dashboard', 'Saring per tahun, periode, BA atau satker. Lihat kategori A&ndash;D dan satker yang perlu dievaluasi.', null, null],
+        ['bi-file-earmark-text-fill', 'Unduh laporan', 'Buka menu <b>Laporan</b>, pilih periode, lalu unduh dalam format PDF atau CSV.', null, null],
+    ];
+@endphp
+<section class="wrap section" id="panduan">
+    <div class="section__head reveal">
+        <h2>Cara Menggunakan Dashboard IKPA</h2>
+        <p>Pilih sesuai peran Anda. Satker cukup membuka halaman ini tanpa login; petugas masuk untuk mengunggah dan mengelola data.</p>
+    </div>
+
+    <div class="guide reveal">
+        <div class="guide__tabs" role="tablist" aria-label="Pilih panduan">
+            <button type="button" class="guide__tab is-active" role="tab" id="tabSatker" aria-selected="true" aria-controls="panelSatker" data-guide="panelSatker">
+                <i class="bi bi-buildings-fill"></i> Untuk Satker <small>tanpa login</small>
+            </button>
+            <button type="button" class="guide__tab" role="tab" id="tabPetugas" aria-selected="false" aria-controls="panelPetugas" data-guide="panelPetugas" tabindex="-1">
+                <i class="bi bi-person-badge-fill"></i> Untuk Petugas <small>perlu login</small>
+            </button>
+        </div>
+
+        @foreach (['panelSatker' => [$langkahSatker, 'tabSatker'], 'panelPetugas' => [$langkahPetugas, 'tabPetugas']] as $idPanel => [$daftarLangkah, $idTab])
+            <ol class="guide__steps" id="{{ $idPanel }}" role="tabpanel" aria-labelledby="{{ $idTab }}" data-guide-panel>
+                @foreach ($daftarLangkah as $no => [$ikon, $judul, $isi, $link, $teksLink])
+                    <li class="guide__step">
+                        <span class="guide__no" aria-hidden="true">{{ $no + 1 }}</span>
+                        <span class="guide__icon" aria-hidden="true"><i class="bi {{ $ikon }}"></i></span>
+                        <h3>{{ $judul }}</h3>
+                        <p>{!! $isi !!}</p>
+                        @if ($link)
+                            <a href="{{ $link }}" class="guide__link">{{ $teksLink }} <i class="bi bi-arrow-right"></i></a>
+                        @endif
+                    </li>
+                @endforeach
+            </ol>
+        @endforeach
+    </div>
+</section>
+
 @if ($jumlahSatker > 0)
 {{-- ============================ PERINGKAT ============================ --}}
 <section class="wrap section" id="peringkat">
     <div class="section__head reveal">
-        <span class="eyebrow">Peringkat</span>
         <h2>Satker dengan Nilai IKPA Tertinggi</h2>
         <p>Lima satuan kerja dengan nilai IKPA terbaik pada periode {{ $labelPeriode }}.</p>
     </div>
 
-    <div class="top">
-        @foreach ($teratas as $i => $s)
-            <article class="top__card top__card--{{ $i + 1 }} reveal">
-                <span class="medal medal--{{ $s->peringkat <= 3 ? $s->peringkat : 'x' }}">
-                    @if ($s->peringkat <= 3)
-                        <i class="bi bi-trophy-fill"></i>
-                    @else
-                        {{ $s->peringkat }}
-                    @endif
-                </span>
-                <div class="ring" style="--p: {{ min(100, max(0, $s->nilai_akhir)) }}">
-                    <span>{{ $fmt($s->nilai_akhir) }}</span>
+    @php
+        // Bila seluruh satker teratas bernilai sama, tampilkan ringkas agar tidak ada kartu kembar
+        $nilaiTeratasSama = $teratas->count() > 1 && $teratas->pluck('nilai_akhir')->unique()->count() === 1;
+    @endphp
+    @if ($nilaiTeratasSama)
+        <div class="juara reveal">
+            <div class="juara__angka">
+                <span class="juara__piala"><i class="bi bi-trophy-fill"></i></span>
+                <div>
+                    <strong>{{ $teratas->count() }} satker</strong>
+                    <span>meraih nilai {{ $fmt($teratas->first()->nilai_akhir) }} pada periode {{ $labelPeriode }}</span>
                 </div>
-                <h3>{{ $s->nama_satker }}</h3>
-                <small>Kode {{ $s->kode_satker }}</small>
-                <span class="badge badge--{{ $s->nilai_akhir >= $target ? 'ok' : 'warn' }}">
-                    {{ $s->nilai_akhir >= $target ? 'Memenuhi Target' : 'Perlu Perhatian' }}
-                </span>
-                <button type="button" class="link-rincian" data-rincian="{{ $s->kode_satker }}">
-                    Lihat rincian <i class="bi bi-arrow-right"></i>
-                </button>
-            </article>
-        @endforeach
-    </div>
+            </div>
+            <ul class="juara__daftar">
+                @foreach ($teratas as $s)
+                    <li>
+                        <button type="button" data-rincian="{{ $s->kode_satker }}">
+                            <span class="juara__nama">{{ $s->nama_satker }}</span>
+                            <small>Kode {{ $s->kode_satker }}</small>
+                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    @else
+        <div class="top">
+            @foreach ($teratas as $i => $s)
+                <article class="top__card top__card--{{ $i + 1 }} reveal">
+                    <span class="medal medal--{{ $s->peringkat <= 3 ? $s->peringkat : 'x' }}">
+                        @if ($s->peringkat <= 3)
+                            <i class="bi bi-trophy-fill"></i>
+                        @else
+                            {{ $s->peringkat }}
+                        @endif
+                    </span>
+                    <div class="ring" style="--p: {{ min(100, max(0, $s->nilai_akhir)) }}">
+                        <span>{{ $fmt($s->nilai_akhir) }}</span>
+                    </div>
+                    <h3>{{ $s->nama_satker }}</h3>
+                    <small>Kode {{ $s->kode_satker }}</small>
+                    <span class="badge badge--{{ $s->nilai_akhir >= $target ? 'ok' : 'warn' }}">
+                        {{ $s->nilai_akhir >= $target ? 'Memenuhi Target' : 'Perlu Perhatian' }}
+                    </span>
+                    <button type="button" class="link-rincian" data-rincian="{{ $s->kode_satker }}">
+                        Lihat rincian <i class="bi bi-arrow-right"></i>
+                    </button>
+                </article>
+            @endforeach
+        </div>
+    @endif
 </section>
 
 {{-- ============================== GRAFIK ============================== --}}
@@ -351,7 +390,6 @@
 {{-- ============================ DAFTAR SATKER ============================ --}}
 <section class="wrap section" id="daftar">
     <div class="section__head reveal">
-        <span class="eyebrow">Daftar Lengkap</span>
         <h2>Nilai IKPA Seluruh Satker</h2>
         <p>Cari satker Anda berdasarkan kode atau nama, lalu klik <b>Rincian</b> untuk melihat nilai tiap indikator (UP/TUP, Penyerapan, Capaian Output, dan lainnya) beserta langkah menaikkan nilai bila masih di bawah target.</p>
     </div>
@@ -445,7 +483,6 @@
 {{-- ============================ TENTANG IKPA ============================ --}}
 <section class="wrap section" id="tentang">
     <div class="section__head reveal">
-        <span class="eyebrow">Tentang IKPA</span>
         <h2>Bagaimana Nilai IKPA Dihitung?</h2>
         <p>
             Nilai IKPA dihitung dari tujuh indikator berbobot pada tiga aspek, lalu dikurangi nilai
@@ -462,23 +499,30 @@
         ];
     @endphp
 
-    <div class="aspek">
-        @foreach ($grupAspek as $g)
-            @php $daftarIndikator = $indikatorList->where('aspek', $g['kode']); @endphp
-            <article class="aspek__card reveal">
-                <div class="aspek__icon {{ $g['warna'] }}"><i class="bi {{ $g['ikon'] }}"></i></div>
-                <h3>{{ $g['judul'] }}</h3>
-                <span class="aspek__bobot">Bobot aspek {{ $daftarIndikator->sum('bobot') }}%</span>
-                <ul>
-                    @foreach ($daftarIndikator as $ik)
-                        <li><span>{{ $ik['nama'] }}</span><b>{{ $ik['bobot'] }}%</b></li>
-                    @endforeach
-                    @if ($g['kode'] === 'Implementasi Pelaksanaan')
-                        <li class="aspek__pengurang"><span>Dispensasi SPM</span><b>pengurang</b></li>
-                    @endif
-                </ul>
-            </article>
-        @endforeach
+    @php $warnaAspek = ['bobot--navy', 'bobot--blue', 'bobot--green']; @endphp
+    <div class="bobot reveal">
+        <div class="bobot__bar" role="img" aria-label="Pembagian bobot aspek IKPA">
+            @foreach ($grupAspek as $n => $g)
+                @php $totalAspek = $indikatorList->where('aspek', $g['kode'])->sum('bobot'); @endphp
+                <div class="{{ $warnaAspek[$n] }}" style="flex: {{ $totalAspek }}">{{ $totalAspek }}%</div>
+            @endforeach
+        </div>
+        <div class="bobot__kolom">
+            @foreach ($grupAspek as $n => $g)
+                @php $daftarIndikator = $indikatorList->where('aspek', $g['kode']); @endphp
+                <div class="bobot__aspek {{ $warnaAspek[$n] }}" style="--lebar: {{ $daftarIndikator->sum('bobot') }}">
+                    <h3>{{ $g['judul'] }} <span>{{ $daftarIndikator->sum('bobot') }}%</span></h3>
+                    <ul>
+                        @foreach ($daftarIndikator as $ik)
+                            <li><span>{{ $ik['nama'] }}</span><b>{{ $ik['bobot'] }}%</b></li>
+                        @endforeach
+                        @if ($g['kode'] === 'Implementasi Pelaksanaan')
+                            <li class="bobot__pengurang"><span>Dispensasi SPM</span><b>pengurang</b></li>
+                        @endif
+                    </ul>
+                </div>
+            @endforeach
+        </div>
     </div>
 
     <div class="sub-head reveal">
@@ -498,13 +542,25 @@
         <h3><i class="bi bi-calendar-check-fill"></i> Jadwal yang Tidak Boleh Terlewat</h3>
         <p>Ketepatan waktu pada hal-hal berikut berpengaruh langsung pada nilai IKPA satker.</p>
     </div>
-    <div class="jadwal reveal">
+    <dl class="jadwal-list reveal">
         @foreach ($panduan['jadwal'] as $j)
-            <div class="jadwal__item">
-                <i class="bi {{ $j['ikon'] }}"></i>
-                <div><b>{{ $j['kapan'] }}</b><p>{{ $j['apa'] }}</p></div>
+            <div>
+                <dt>{{ $j['kapan'] }}</dt>
+                <dd>{{ $j['apa'] }}</dd>
             </div>
         @endforeach
+    </dl>
+</section>
+
+{{-- ========================= INFORMASI & PANDUAN ========================= --}}
+<section class="wrap section" id="informasi">
+    <div class="info reveal">
+        <h2>Informasi &amp; Panduan</h2>
+        <p>Informasi lebih lanjut mengenai website dan panduan penggunaan.</p>
+        <div class="info__btns">
+            <a href="{{ route('tentang-website') }}" class="info__btn info__btn--dark">Tentang Pembuatan Website</a>
+            <button type="button" class="info__btn info__btn--gold" id="btnManual" aria-haspopup="dialog" aria-controls="modalManual">Lihat Manual Book</button>
+        </div>
     </div>
 </section>
 
@@ -538,9 +594,11 @@
         <div>
             <h4>Menu</h4>
             <a href="#statistik">Statistik</a>
+            <a href="#panduan">Cara Menggunakan</a>
             <a href="#peringkat">Peringkat</a>
             <a href="#daftar">Daftar Satker</a>
             <a href="#tentang">Tentang IKPA</a>
+            <a href="{{ route('tentang-website') }}">Tentang Website</a>
         </div>
         <div>
             <h4>Akses</h4>
@@ -561,6 +619,38 @@
     <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="raporJudul" tabindex="-1">
         <button type="button" class="modal__close" data-tutup aria-label="Tutup"><i class="bi bi-x-lg"></i></button>
         <div id="raporIsi"></div>
+    </div>
+</div>
+
+{{-- ===================== MANUAL BOOK: VIDEO & BUKU ===================== --}}
+<div class="modal manual" id="modalManual" hidden>
+    <div class="modal__backdrop" data-tutup-manual></div>
+    <div class="modal__panel manual__panel" role="dialog" aria-modal="true" aria-labelledby="manualJudul" tabindex="-1">
+        <button type="button" class="modal__close" data-tutup-manual aria-label="Tutup manual book"><i class="bi bi-x-lg"></i></button>
+        <div class="manual__head">
+            <h2 id="manualJudul">Manual Book Dashboard IKPA</h2>
+            <p>Pilih versi panduan yang paling nyaman untuk Anda.</p>
+        </div>
+        <div class="manual__tabs" role="tablist" aria-label="Versi manual book">
+            <button type="button" class="manual__tab is-active" role="tab" id="tabManualVideo" aria-selected="true" aria-controls="panelManualVideo"><i class="bi bi-play-circle-fill"></i> Video Panduan</button>
+            <button type="button" class="manual__tab" role="tab" id="tabManualBuku" aria-selected="false" aria-controls="panelManualBuku" tabindex="-1"><i class="bi bi-book-half"></i> Buku Panduan</button>
+        </div>
+
+        <div class="manual__view" role="tabpanel" id="panelManualVideo" aria-labelledby="tabManualVideo">
+            <video class="manual__video" controls preload="metadata" playsinline
+                   poster="{{ asset('assets/video/panduan-poster.jpg') }}">
+                <source src="{{ asset('assets/video/panduan-penggunaan.mp4') }}" type="video/mp4">
+                Browser Anda tidak dapat memutar video ini.
+                <a href="{{ asset('assets/video/panduan-penggunaan.mp4') }}">Unduh video panduan</a>.
+            </video>
+        </div>
+
+        <div class="manual__view" role="tabpanel" id="panelManualBuku" aria-labelledby="tabManualBuku" hidden>
+            <div class="manual__book">
+                <iframe title="Buku Petunjuk Penggunaan Dashboard IKPA" data-src="{{ asset('manual-book/index.html') }}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
+            <a class="manual__open" href="{{ asset('manual-book/index.html') }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Buka buku di tab baru</a>
+        </div>
     </div>
 </div>
 
@@ -594,7 +684,7 @@
         bukaSatker: @json($bukaSatker)
     };
 </script>
-<script src="{{ asset('assets/js/landing.js') }}?v=3"></script>
-<script src="{{ asset('assets/js/asisten.js') }}?v=3"></script>
+<script src="{{ asset('assets/js/landing.js') }}?v=8"></script>
+<script src="{{ asset('assets/js/asisten.js') }}?v=4"></script>
 </body>
 </html>

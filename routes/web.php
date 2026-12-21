@@ -18,6 +18,9 @@ use Illuminate\Support\Facades\Route;
 // Hanya untuk tamu (belum login)
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 
+// Halaman informasi: proses pembuatan website dan tim pengembang (tampilan saja)
+Route::view('/tentang-website', 'tentang-website')->name('tentang-website');
+
 Route::get('/peringatan', [PeringatanController::class, 'index'])
     ->name('peringatan');
 // Halaman publik (tanpa login)

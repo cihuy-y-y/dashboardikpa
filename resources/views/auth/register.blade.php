@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="{{ asset('assets/css/login.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('assets/css/login.css') }}?v=3">
 </head>
 <body>
 <div class="stage">
@@ -19,11 +19,8 @@
 
     {{-- Kartu register --}}
     <section class="login-card login-card--register">
-        <div class="login-card__badge">
-            @include('auth.partials.perisai')
-        </div>
-
-        <h2 class="login-card__title">REGISTER <span>Dashboard IKPA</span></h2>
+        <h2 class="login-card__title">Daftar Akun</h2>
+        <p class="login-card__sub">Buat akun petugas untuk mengelola data IKPA.</p>
 
         @if ($errors->any())
             <div class="alert-login">{{ $errors->first() }}</div>
@@ -37,16 +34,17 @@
             @csrf
 
             <div class="field">
-                <label class="field__label" for="username"><i class="bi bi-person-fill"></i> Username</label>
+                <label class="field__label" for="username">Username</label>
                 <div class="field__box">
                     <i class="bi bi-person ico"></i>
                     <input type="text" id="username" name="username" value="{{ old('username') }}"
-                           placeholder="Username (min. 3 karakter)" autocomplete="username" required>
+                           placeholder="Masukkan username" autocomplete="username" required>
                 </div>
+                <small class="field__note">Minimal 3 karakter.</small>
             </div>
 
             <div class="field">
-                <label class="field__label" for="email"><i class="bi bi-envelope-fill"></i> Email</label>
+                <label class="field__label" for="email">Email</label>
                 <div class="field__box">
                     <i class="bi bi-envelope ico"></i>
                     <input type="email" id="email" name="email" value="{{ old('email') }}"
@@ -55,20 +53,20 @@
             </div>
 
             <div class="field">
-                <label class="field__label" for="password"><i class="bi bi-lock-fill"></i> Password</label>
+                <label class="field__label" for="password">Password</label>
                 <div class="field__box">
                     <i class="bi bi-lock ico"></i>
                     <input type="password" id="password" name="password"
-                           placeholder="Password (min. 6 karakter)" autocomplete="new-password" required>
+                           placeholder="Masukkan password" autocomplete="new-password" required>
                     <button type="button" class="toggle-password" data-target="password" tabindex="-1" aria-label="Tampilkan password">
                         <i class="bi bi-eye-slash-fill"></i>
                     </button>
                 </div>
+                <small class="field__note">Minimal 6 karakter.</small>
             </div>
 
             <div class="field">
-                <label class="field__label" for="password_confirmation">
-                    <i class="bi bi-shield-lock-fill"></i> Konfirmasi Password
+                <label class="field__label" for="password_confirmation">Konfirmasi Password
                     <span class="field__hint" id="confirm_hint"></span>
                 </label>
                 <div class="field__box">
@@ -85,8 +83,6 @@
                 <i class="bi bi-person-plus-fill"></i> Register
             </button>
         </form>
-
-        <div class="divider">atau</div>
 
         <p class="register-link">
             Sudah punya akun?

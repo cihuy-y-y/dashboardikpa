@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petunjuk Penggunaan Dashboard IKPA</title>
+<meta name="claude:search" content="Buku petunjuk penggunaan Dashboard Monitoring IKPA KPPN Solok dalam bentuk flipbook yang halamannya dapat dibalik seperti buku cetak. Berisi pendahuluan, ketentuan penilaian IKPA, panduan untuk satuan kerja, operator, dan PIC, lengkap dengan gambar layar bernomor. Tampilan formal bergaya dokumen instansi dengan sampul putih dan biru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e4e7ec,#14181f);--ink:light-dark(#1b2430,#e3e7ee);--navy:#0a3d7a;--blue:#005fac;--gold:#d9a521;--text:#1f2a37;--mute:#5b6676;--line:#d7dde5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{width:100%;max-width:1240px;padding:16px 16px 6px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px}
+header h1{margin:0;font-size:clamp(18px,2.4vw,22px);font-weight:600}
+header p{margin:0;color:light-dark(#5b6676,#9aa5b5);font-size:13px}
+</style>
+<header>
+  <h1>Petunjuk Penggunaan Dashboard IKPA</h1>
+  <p>Balik halaman dengan klik, seret sudut, atau tombol panah.</p>
+</header>
+
+<style>
+#stage{width:100%;max-width:min(1240px,calc((100svh - 160px) * 1.414 + 32px));padding:8px 16px;display:flex;justify-content:center;align-items:center;flex:1}
+#book{margin:0 auto;width:100%}
+.pg{background:#fff;color:var(--text);overflow:hidden;container-type:size}
+.in{position:absolute;inset:0;padding:9.5cqw 8cqw 10cqw;display:flex;flex-direction:column;gap:2.2cqw;font-size:2.55cqw;line-height:1.55}
+.pg::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5}
+/* left pages: crease on the right edge, right pages: crease on the left edge */
+.pg:nth-child(even)::after{background:linear-gradient(to left,rgba(0,0,0,.30) 0,rgba(0,0,0,.14) 1.6%,rgba(0,0,0,.05) 5%,rgba(0,0,0,0) 11%),linear-gradient(to right,rgba(0,0,0,.05) 0,rgba(0,0,0,0) 3%)}
+.pg:nth-child(odd)::after{background:linear-gradient(to right,rgba(0,0,0,.26) 0,rgba(0,0,0,.12) 1.4%,rgba(255,255,255,.35) 4%,rgba(0,0,0,.03) 7%,rgba(0,0,0,0) 12%),linear-gradient(to left,rgba(0,0,0,.05) 0,rgba(0,0,0,0) 3%)}
+.pg.hard::after,.pg.cover::after{background:linear-gradient(to right,rgba(0,0,0,.18) 0,rgba(255,255,255,.08) 2.5%,rgba(0,0,0,0) 6%)}
+.pg:not(.hard)::before{content:"";position:absolute;top:0;bottom:0;width:1.1cqw;pointer-events:none;z-index:5;background:repeating-linear-gradient(to right,#cfd5dd 0 1px,#fbfcfd 1px 3px)}
+.pg:not(.hard):nth-child(even)::before{left:0}
+.pg:not(.hard):nth-child(odd)::before{right:0}
+.stf__block{filter:drop-shadow(0 10px 18px rgba(20,30,50,.28))}
+.rh{position:absolute;top:4.2cqw;left:8cqw;right:8cqw;display:flex;justify-content:space-between;gap:2cqw;font-size:1.9cqw;color:var(--mute);border-bottom:.15cqw solid var(--line);padding-bottom:1cqw}
+.pn{position:absolute;bottom:4.2cqw;left:0;right:0;text-align:center;font-size:2cqw;color:var(--mute)}
+.pg h2{margin:0 0 .6cqw;font-size:4.2cqw;line-height:1.2;font-weight:700;color:var(--navy)}
+.pg h3{margin:.8cqw 0 0;font-size:3cqw;line-height:1.3;font-weight:600;color:var(--navy)}
+.pg p{margin:0}
+.pg ol,.pg ul{margin:0;padding-left:4.6cqw;display:grid;gap:.8cqw}
+.bab{font-size:2.1cqw;font-weight:600;color:var(--blue);margin-bottom:-1cqw}
+figure{margin:0;display:grid;gap:1cqw}
+figure img{width:100%;display:block;border:.15cqw solid var(--line)}
+figure.crop img{aspect-ratio:16/6.4;object-fit:cover;object-position:top}
+figcaption{font-size:2cqw;color:var(--mute);text-align:center}
+table{width:100%;border-collapse:collapse;font-size:2.3cqw}
+th,td{border:.15cqw solid var(--line);padding:1cqw 1.4cqw;text-align:left;vertical-align:top}
+th{background:#eef3f9;color:var(--navy);font-weight:600}
+td.r,th.r{text-align:right}
+.note{border:.15cqw solid var(--line);background:#f6f8fb;padding:1.8cqw 2.4cqw;font-size:2.35cqw}
+.note b{color:var(--navy)}
+/* cover */
+.cover .in{padding:0;gap:0;box-shadow:none}
+.cv-top{padding:7cqw 7cqw 0;display:flex;justify-content:center}
+.cv-top img{width:78%}
+.cv-rule{height:.5cqw;background:var(--gold);margin:5cqw 7cqw 0}
+.cv-title{padding:6cqw 7cqw 0;text-align:center}
+.cv-title small{display:block;font-size:2.6cqw;font-weight:600;color:var(--blue);margin-bottom:2cqw}
+.cv-title h2{font-size:6.4cqw;line-height:1.15;color:var(--navy);margin:0}
+.cv-title p{text-align:center;margin-top:2.4cqw;font-size:2.7cqw;color:var(--mute)}
+.cv-img{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 6cqw}
+.cv-img img{width:88%}
+.cv-foot{background:var(--navy);color:#fff;padding:4cqw 7cqw;display:flex;justify-content:space-between;align-items:center;gap:3cqw;font-size:2.3cqw}
+.cv-foot b{font-size:2.7cqw;display:block}
+.back .in{background:var(--navy);color:#fff;justify-content:center;align-items:center;text-align:center;gap:3.5cqw;padding:10cqw}
+.back .logos{display:flex;gap:4cqw;align-items:center;justify-content:center}
+.back .logos img{width:15cqw;height:15cqw;object-fit:contain}
+.back p{text-align:center;color:#d6e0ee}
+.back .url{border:.2cqw solid rgba(255,255,255,.5);padding:1.4cqw 3.4cqw;font-weight:600;font-size:2.6cqw}
+.toc a{display:grid;gap:1.4cqw;padding:.45cqw 0;font-size:2.35cqw;color:var(--text);text-decoration:none;cursor:pointer;align-items:baseline}
+.toc a:hover span:nth-child(2){color:var(--blue);text-decoration:underline}
+.toc a.lv1{font-weight:600;color:var(--navy);margin-top:1cqw}
+.toc a.lv2{padding-left:3cqw}
+.toc a i{border-bottom:.2cqw dotted #b5bfcc;transform:translateY(-.6cqw)}
+.toc a{grid-template-columns:auto auto 1fr auto}
+.flat #book{display:grid;gap:16px;width:min(560px,100%)}
+.flat .pg{position:relative;aspect-ratio:1/1.414;width:100%;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+</style>
+<div id="stage"><div id="book">
+
+<!-- 1 Sampul -->
+<div class="pg cover" data-density="hard"><div class="in">
+  <div class="cv-top"><img src="img/logo-instansi.png" alt="Logo Kementerian Keuangan, DJPb, dan InTrezz"></div>
+  <div class="cv-rule"></div>
+  <div class="cv-title">
+    <small>PETUNJUK PENGGUNAAN</small>
+    <h2>Dashboard Monitoring Indikator Kinerja Pelaksanaan Anggaran (IKPA)</h2>
+    <p>Kantor Pelayanan Perbendaharaan Negara Solok</p>
+  </div>
+  <div class="cv-img"><img src="img/gedung.png" alt="Gedung KPPN Solok"></div>
+  <div class="cv-foot"><div><b>Versi 1.0</b>Desember 2026</div><div style="text-align:right">dashboardikpa.ethiodeploy.app</div></div>
+</div></div>
+
+<!-- 2 Informasi dokumen -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Informasi Dokumen</span></div>
+  <h2>Informasi Dokumen</h2>
+  <table>
+    <tr><th style="width:32%">Judul</th><td>Petunjuk Penggunaan Dashboard Monitoring IKPA</td></tr>
+    <tr><th>Aplikasi</th><td>Dashboard IKPA KPPN Solok</td></tr>
+    <tr><th>Alamat</th><td>dashboardikpa.ethiodeploy.app</td></tr>
+    <tr><th>Versi dokumen</th><td>1.0</td></tr>
+    <tr><th>Tanggal</th><td>Desember 2026</td></tr>
+    <tr><th>Pengguna</th><td>Satuan kerja, Operator KPPN, dan PIC KPPN</td></tr>
+    <tr><th>Disusun oleh</th><td>Kelompok 6 Proyek Sistem Informasi, Program Studi Sistem Informasi, UIN Imam Bonjol Padang</td></tr>
+    <tr><th>Mitra</th><td>KPPN Solok</td></tr>
+  </table>
+  <h3>Konvensi penulisan</h3>
+  <table>
+    <tr><th style="width:32%">Penulisan</th><th>Arti</th></tr>
+    <tr><td><b>Cetak tebal</b></td><td>Nama menu, tombol, kolom, atau pilihan pada layar.</td></tr>
+    <tr><td>Gambar n.n</td><td>Tangkapan layar aplikasi yang dirujuk pada teks.</td></tr>
+    <tr><td>Catatan</td><td>Keterangan tambahan yang perlu diperhatikan.</td></tr>
+  </table>
+  <div class="pn">ii</div>
+</div></div>
+
+<!-- 3 Daftar isi -->
+<div class="pg toc"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Daftar Isi</span></div>
+  <h2>Daftar Isi</h2>
+  <div id="toc"></div>
+  <div class="pn">iii</div>
+</div></div>
+
+<!-- 4 Bab I -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab I Pendahuluan</span></div>
+  <div class="bab">BAB I</div>
+  <h2>Pendahuluan</h2>
+  <h3>1.1 Tujuan</h3>
+  <p>Dokumen ini menjelaskan cara menggunakan Dashboard IKPA KPPN Solok, yaitu aplikasi web untuk memantau nilai Indikator Kinerja Pelaksanaan Anggaran (IKPA) satuan kerja di wilayah pembayaran KPPN Solok.</p>
+  <h3>1.2 Pengguna dan hak akses</h3>
+  <table>
+    <tr><th style="width:22%">Pengguna</th><th style="width:20%">Login</th><th>Fungsi utama</th></tr>
+    <tr><td>Satuan kerja</td><td>Tidak perlu</td><td>Melihat nilai IKPA, rincian indikator, rekomendasi, dan daftar seluruh satker.</td></tr>
+    <tr><td>Operator KPPN</td><td>Wajib</td><td>Mengunggah data IKPA dalam format Excel hasil unduhan OM SPAN.</td></tr>
+    <tr><td>PIC KPPN</td><td>Wajib</td><td>Memantau nilai seluruh satker, meninjau evaluasi, dan mengunduh laporan.</td></tr>
+  </table>
+  <h3>1.3 Kebutuhan akses</h3>
+  <p>Aplikasi diakses melalui peramban (browser) pada komputer atau ponsel yang terhubung ke internet, di alamat <b>dashboardikpa.ethiodeploy.app</b>.</p>
+  <div class="pn">1</div>
+</div></div>
+
+<!-- 5 -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab I Pendahuluan</span></div>
+  <h3>1.4 Halaman Beranda</h3>
+  <figure><img src="img/beranda.jpg" alt=""><figcaption>Gambar 1.1 Halaman Beranda Dashboard IKPA</figcaption></figure>
+  <p>Halaman Beranda adalah halaman pertama yang tampil ketika aplikasi dibuka. Bagian-bagian utamanya:</p>
+  <ol>
+    <li><b>Menu navigasi</b> di bagian atas: Beranda, Statistik, Peringkat, Daftar Satker, dan Tentang IKPA.</li>
+    <li><b>Kolom pencarian</b> untuk melihat nilai satker berdasarkan kode atau nama.</li>
+    <li><b>Ringkasan statistik</b> nilai IKPA pada periode terpilih.</li>
+    <li>Tombol <b>Login</b> di kanan atas, khusus untuk petugas KPPN.</li>
+    <li>Tombol <b>Asisten IKPA</b> di kanan bawah.</li>
+  </ol>
+  <div class="pn">2</div>
+</div></div>
+
+<!-- 6 -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab I Pendahuluan</span></div>
+  <h3>1.5 Ketentuan penilaian IKPA</h3>
+  <p>Nilai IKPA dihitung dari tujuh indikator berbobot yang dikelompokkan ke dalam tiga aspek, kemudian dikurangi nilai Dispensasi SPM. Ketentuan ini mengacu pada PER-5/PB/2024.</p>
+  <table>
+    <tr><th>Aspek / indikator</th><th class="r" style="width:18%">Bobot</th></tr>
+    <tr><th>Kualitas Perencanaan Anggaran</th><th class="r">25%</th></tr>
+    <tr><td>Revisi DIPA</td><td class="r">10%</td></tr>
+    <tr><td>Deviasi Halaman III DIPA</td><td class="r">15%</td></tr>
+    <tr><th>Kualitas Implementasi Pelaksanaan Anggaran</th><th class="r">50%</th></tr>
+    <tr><td>Penyerapan Anggaran</td><td class="r">20%</td></tr>
+    <tr><td>Belanja Kontraktual</td><td class="r">10%</td></tr>
+    <tr><td>Penyelesaian Tagihan</td><td class="r">10%</td></tr>
+    <tr><td>Pengelolaan UP dan TUP</td><td class="r">10%</td></tr>
+    <tr><th>Kualitas Hasil Pelaksanaan Anggaran</th><th class="r">25%</th></tr>
+    <tr><td>Capaian Output</td><td class="r">25%</td></tr>
+    <tr><td>Dispensasi SPM</td><td class="r">pengurang</td></tr>
+  </table>
+  <div class="pn">3</div>
+</div></div>
+
+<!-- 7 -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab I Pendahuluan</span></div>
+  <h3>1.6 Kategori nilai</h3>
+  <p>Berdasarkan nilai akhirnya, satuan kerja dikelompokkan ke dalam empat kategori. Satuan kerja dinyatakan memenuhi target apabila nilai akhir paling sedikit 89, yaitu kategori Baik atau Sangat Baik.</p>
+  <table>
+    <tr><th style="width:16%">Kategori</th><th style="width:30%">Predikat</th><th>Rentang nilai</th></tr>
+    <tr><td>A</td><td>Sangat Baik</td><td>nilai ≥ 95</td></tr>
+    <tr><td>B</td><td>Baik</td><td>89 ≤ nilai &lt; 95</td></tr>
+    <tr><td>C</td><td>Cukup</td><td>70 ≤ nilai &lt; 89</td></tr>
+    <tr><td>D</td><td>Kurang</td><td>nilai &lt; 70</td></tr>
+  </table>
+  <figure><img src="img/tentang.jpg" alt=""><figcaption>Gambar 1.2 Bagian Tentang IKPA pada halaman Beranda</figcaption></figure>
+  <div class="note"><b>Catatan.</b> Satuan kerja dengan kategori C dan D ditandai sebagai <b>Perlu Perhatian</b> pada daftar seluruh satker.</div>
+  <div class="pn">4</div>
+</div></div>
+
+<!-- 8 Bab II -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab II Satuan Kerja</span></div>
+  <div class="bab">BAB II</div>
+  <h2>Penggunaan oleh Satuan Kerja</h2>
+  <p>Seluruh fitur pada bab ini dapat digunakan tanpa login.</p>
+  <h3>2.1 Mencari nilai satuan kerja</h3>
+  <figure><img src="img/cari.jpg" alt=""><figcaption>Gambar 2.1 Kolom pencarian pada halaman Beranda</figcaption></figure>
+  <ol>
+    <li>Buka halaman Beranda.</li>
+    <li>Ketik kode satker atau sebagian nama satker pada <b>kolom pencarian</b>.</li>
+    <li>Klik tombol <b>Cari Nilai</b>.</li>
+  </ol>
+  <div class="pn">5</div>
+</div></div>
+
+<!-- 9 -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab II Satuan Kerja</span></div>
+  <h3>2.2 Membaca rincian nilai</h3>
+  <figure><img src="img/hasil.jpg" alt=""><figcaption>Gambar 2.2 Jendela rincian nilai satuan kerja</figcaption></figure>
+  <p>Hasil pencarian ditampilkan dalam jendela rincian yang memuat:</p>
+  <ol>
+    <li>Nilai akhir IKPA dan kategorinya.</li>
+    <li>Selisih nilai terhadap target 89.</li>
+    <li>Tabel <b>Nilai Tiap Indikator</b>, berisi nilai, bobot, dan status setiap indikator.</li>
+    <li>Riwayat nilai satker dari periode ke periode.</li>
+  </ol>
+  <div class="pn">6</div>
+</div></div>
+
+<!-- 10 -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab II Satuan Kerja</span></div>
+  <h3>2.3 Rekomendasi peningkatan nilai</h3>
+  <figure><img src="img/langkah.jpg" alt=""><figcaption>Gambar 2.3 Bagian Langkah Menaikkan Nilai IKPA</figcaption></figure>
+  <p>Pada bagian bawah jendela rincian terdapat <b>Langkah Menaikkan Nilai IKPA</b>. Bagian ini menampilkan indikator yang perlu diperbaiki, diurutkan dari indikator dengan pengaruh terbesar terhadap nilai akhir, beserta cara perhitungan dan langkah yang dapat dilakukan.</p>
+  <p>Jendela rincian dapat dicetak melalui tombol <b>Cetak</b>.</p>
+  <div class="pn">7</div>
+</div></div>
+
+<!-- 11 -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab II Satuan Kerja</span></div>
+  <h3>2.4 Statistik dan peringkat</h3>
+  <figure class="crop"><img src="img/statistik.jpg" alt=""><figcaption>Gambar 2.4 Statistik dan satker dengan nilai tertinggi</figcaption></figure>
+  <p>Bagian Statistik menampilkan jumlah satker, rata-rata nilai IKPA, jumlah satker yang memenuhi target, dan jumlah satker yang perlu perhatian. Bagian Peringkat menampilkan satker dengan nilai tertinggi.</p>
+  <figure class="crop"><img style="object-position:bottom" src="img/grafik.jpg" alt=""><figcaption>Gambar 2.5 Grafik perkembangan rata-rata IKPA</figcaption></figure>
+  <div class="pn">8</div>
+</div></div>
+
+<!-- 12 -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab II Satuan Kerja</span></div>
+  <h3>2.5 Daftar nilai seluruh satker</h3>
+  <figure><img src="img/filter.jpg" alt=""><figcaption>Gambar 2.6 Daftar nilai IKPA seluruh satker dengan filter Perlu Perhatian</figcaption></figure>
+  <ol>
+    <li>Pilih menu <b>Daftar Satker</b> atau gulir ke bagian <b>Nilai IKPA Seluruh Satker</b>.</li>
+    <li>Gunakan kolom pencarian pada tabel untuk mencari berdasarkan kode atau nama satker.</li>
+    <li>Gunakan filter <b>Semua</b>, <b>Memenuhi Target</b>, atau <b>Perlu Perhatian</b> untuk menyaring daftar.</li>
+    <li>Klik <b>Rincian</b> pada baris satker untuk membuka jendela rincian nilai.</li>
+  </ol>
+  <div class="pn">9</div>
+</div></div>
+
+<!-- 13 -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab II Satuan Kerja</span></div>
+  <h3>2.6 Memilih periode</h3>
+  <figure><img src="img/periode.jpg" alt=""><figcaption>Gambar 2.7 Pilihan periode pada bagian Statistik</figcaption></figure>
+  <ol>
+    <li>Pada bagian Statistik, klik pilihan <b>Periode</b> di sisi kanan atas.</li>
+    <li>Pilih bulan yang ingin ditampilkan.</li>
+    <li>Statistik dan peringkat diperbarui sesuai periode yang dipilih.</li>
+  </ol>
+  <div class="note"><b>Catatan.</b> Periode yang tersedia mengikuti data yang telah diunggah oleh Operator KPPN.</div>
+  <div class="pn">10</div>
+</div></div>
+
+<!-- 14 -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab II Satuan Kerja</span></div>
+  <h3>2.7 Asisten IKPA</h3>
+  <figure><img src="img/asisten.jpg" alt=""><figcaption>Gambar 2.8 Jendela Asisten IKPA</figcaption></figure>
+  <p>Asisten IKPA menjawab pertanyaan seputar IKPA dan cara meningkatkan nilai.</p>
+  <ol>
+    <li>Klik tombol <b>Asisten IKPA</b> di kanan bawah layar.</li>
+    <li>Pilih salah satu pertanyaan yang tersedia, atau ketik pertanyaan atau nama satker pada kolom yang disediakan.</li>
+    <li>Jawaban ditampilkan pada jendela percakapan.</li>
+  </ol>
+  <div class="pn">11</div>
+</div></div>
+
+<!-- 15 Bab III -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab III Petugas KPPN</span></div>
+  <div class="bab">BAB III</div>
+  <h2>Penggunaan oleh Petugas KPPN</h2>
+  <h3>3.1 Masuk ke aplikasi</h3>
+  <figure><img src="img/login.jpg" alt=""><figcaption>Gambar 3.1 Halaman Login</figcaption></figure>
+  <ol>
+    <li>Klik tombol <b>Login</b> di kanan atas halaman Beranda.</li>
+    <li>Isi <b>Username</b> dan <b>Password</b> sesuai akun yang diberikan.</li>
+    <li>Klik tombol <b>Login</b>.</li>
+  </ol>
+  <div class="pn">12</div>
+</div></div>
+
+<!-- 16 -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab III Petugas KPPN</span></div>
+  <h3>3.2 Operator: mengunggah data IKPA</h3>
+  <figure><img src="img/upload.jpg" alt=""><figcaption>Gambar 3.2 Halaman Upload Excel</figcaption></figure>
+  <ol>
+    <li>Pilih menu <b>Upload Excel</b>.</li>
+    <li>Pilih <b>Tahun</b> dan <b>Bulan</b> periode data.</li>
+    <li>Klik <b>Choose File</b>, lalu pilih file Excel hasil unduhan OM SPAN.</li>
+    <li>Klik tombol <b>Upload</b>.</li>
+    <li>File yang berhasil diunggah tercatat pada tabel <b>Riwayat Upload</b>. Klik <b>Hapus</b> untuk menghapus unggahan yang keliru, lalu unggah kembali file yang benar.</li>
+  </ol>
+  <div class="pn">13</div>
+</div></div>
+
+<!-- 17 -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab III Petugas KPPN</span></div>
+  <h3>3.3 PIC: dashboard ringkasan</h3>
+  <figure><img src="img/pic.jpg" alt=""><figcaption>Gambar 3.3 Dashboard ringkasan nilai</figcaption></figure>
+  <p>Setelah login, PIC diarahkan ke halaman Dashboard yang menampilkan ringkasan nilai seluruh satker, antara lain nilai akhir, nilai total, kontribusi bobot, dispensasi SPM, serta nilai setiap aspek.</p>
+  <p>Pada bagian bawah halaman tersedia grafik kontribusi bobot, tren nilai akhir, dan sepuluh satker dengan nilai tertinggi.</p>
+  <div class="pn">14</div>
+</div></div>
+
+<!-- 18 -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab III Petugas KPPN</span></div>
+  <h3>3.4 PIC: filter data dan indikator pengingat</h3>
+  <figure><img src="img/kategori.jpg" alt=""><figcaption>Gambar 3.4 Filter data dan Indikator Pengingat IKPA</figcaption></figure>
+  <ol>
+    <li>Tentukan <b>Tahun</b>, <b>Periode</b>, <b>Kode BA</b>, dan/atau <b>Kode Satker</b> pada baris filter.</li>
+    <li>Klik tombol <b>Tampilkan</b>.</li>
+    <li>Bagian <b>Indikator Pengingat IKPA</b> menampilkan jumlah satker pada setiap kategori A sampai D sesuai filter.</li>
+  </ol>
+  <div class="pn">15</div>
+</div></div>
+
+<!-- 19 -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab III Petugas KPPN</span></div>
+  <h3>3.5 PIC: rincian evaluasi satker</h3>
+  <figure><img src="img/katd.jpg" alt=""><figcaption>Gambar 3.5 Daftar satker kategori D dan rincian evaluasinya</figcaption></figure>
+  <ol>
+    <li>Klik salah satu kartu kategori pada Indikator Pengingat, misalnya <b>D – Kurang</b>.</li>
+    <li>Klik nama satker pada daftar yang tampil.</li>
+    <li>Rincian evaluasi menampilkan nilai setiap aspek dan indikator, serta indikator dengan nilai terendah sebagai prioritas evaluasi.</li>
+  </ol>
+  <div class="pn">16</div>
+</div></div>
+
+<!-- 20 -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab III Petugas KPPN</span></div>
+  <h3>3.6 PIC: mengunduh laporan</h3>
+  <figure><img src="img/laporan.jpg" alt=""><figcaption>Gambar 3.6 Halaman Laporan</figcaption></figure>
+  <ol>
+    <li>Pilih menu <b>Laporan</b>.</li>
+    <li>Tentukan <b>Periode</b>, <b>KPPN</b>, <b>BA</b>, dan/atau <b>Satker</b>, lalu klik <b>Terapkan Filter</b>.</li>
+    <li>Klik <b>Export Excel</b> atau <b>Export PDF</b>. File laporan akan terunduh ke perangkat.</li>
+  </ol>
+  <div class="pn">17</div>
+</div></div>
+
+<!-- 21 -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab III Petugas KPPN</span></div>
+  <h3>3.7 Pengaturan akun</h3>
+  <figure><img src="img/akun.jpg" alt=""><figcaption>Gambar 3.7 Halaman Pengaturan Akun</figcaption></figure>
+  <ol>
+    <li>Pilih menu <b>Pengaturan</b>.</li>
+    <li>Untuk mengganti username, isi <b>Username Baru</b> lalu klik <b>Simpan Username</b>.</li>
+    <li>Untuk mengganti password, isi <b>Password Saat Ini</b>, <b>Password Baru</b>, dan konfirmasinya, lalu simpan. Password baru minimal 6 karakter.</li>
+  </ol>
+  <h3>3.8 Keluar dari aplikasi</h3>
+  <p>Klik menu <b>Logout</b> pada panel kiri setiap kali selesai menggunakan aplikasi, terutama pada perangkat bersama.</p>
+  <div class="pn">18</div>
+</div></div>
+
+<!-- 22 Bab IV -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab IV Penutup</span></div>
+  <div class="bab">BAB IV</div>
+  <h2>Penutup</h2>
+  <h3>4.1 Pertanyaan umum</h3>
+  <table>
+    <tr><th style="width:38%">Pertanyaan</th><th>Jawaban</th></tr>
+    <tr><td>Apakah satker memerlukan akun?</td><td>Tidak. Pencarian nilai, daftar satker, statistik, dan Asisten IKPA dapat diakses tanpa login.</td></tr>
+    <tr><td>Kapan nilai diperbarui?</td><td>Setelah Operator KPPN mengunggah data periode terbaru dari OM SPAN.</td></tr>
+    <tr><td>Nilai satker tidak ditemukan.</td><td>Cari menggunakan kode satker atau ganti periode. Apabila tetap tidak ditemukan, hubungi KPPN Solok.</td></tr>
+    <tr><td>Petugas lupa password.</td><td>Hubungi administrator aplikasi untuk pengaturan ulang akun.</td></tr>
+  </table>
+  <div class="pn">19</div>
+</div></div>
+
+<!-- 23 -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Bab IV Penutup</span></div>
+  <h3>4.2 Keamanan akun</h3>
+  <ol>
+    <li>Jangan memberikan username dan password kepada pihak lain.</li>
+    <li>Gunakan password yang terdiri atas kombinasi huruf, angka, dan simbol.</li>
+    <li>Ganti password secara berkala melalui menu Pengaturan.</li>
+    <li>Selalu logout setelah selesai menggunakan aplikasi.</li>
+  </ol>
+  <h3>4.3 Penutup</h3>
+  <p>Petunjuk ini disusun sebagai acuan penggunaan Dashboard IKPA KPPN Solok. Tampilan aplikasi dapat berubah seiring pengembangan, dan dokumen ini akan diperbarui sesuai perubahan tersebut.</p>
+  <div class="pn">20</div>
+</div></div>
+
+<!-- 24 -->
+<div class="pg"><div class="in">
+  <div class="rh"><span>Petunjuk Penggunaan Dashboard IKPA</span><span>Catatan</span></div>
+  <h2>Catatan</h2>
+  <div style="flex:1;background:repeating-linear-gradient(#fff 0 5.4cqw,#e3e8ef 5.4cqw calc(5.4cqw + .15cqw))"></div>
+  <div class="pn">21</div>
+</div></div>
+
+<!-- 25 -->
+<div class="pg"><div class="in" style="justify-content:flex-end">
+  <p style="text-align:center;color:var(--mute);font-size:2.2cqw">Halaman ini sengaja dikosongkan.</p>
+</div></div>
+
+<!-- 26 Sampul belakang -->
+<div class="pg back" data-density="hard"><div class="in">
+  <div class="logos"><img src="img/kemenkeu.png" alt="Logo Kementerian Keuangan"><img src="img/kppn.png" alt="Logo KPPN Solok"></div>
+  <p style="font-size:3cqw;color:#fff;font-weight:600">Kantor Pelayanan Perbendaharaan Negara Solok</p>
+  <p style="font-size:2.4cqw">Direktorat Jenderal Perbendaharaan<br>Kementerian Keuangan Republik Indonesia</p>
+  <span class="url">dashboardikpa.ethiodeploy.app</span>
+  <p style="font-size:2cqw;margin-top:4cqw">Disusun oleh Kelompok 6 Proyek Sistem Informasi<br>Program Studi Sistem Informasi, UIN Imam Bonjol Padang</p>
+</div></div>
+
+</div></div>
+
+<style>
+nav{display:flex;align-items:center;gap:10px;padding:10px 16px 20px;flex-wrap:wrap;justify-content:center}
+nav button{min-width:44px;height:40px;padding:0 16px;border:1px solid light-dark(#c5ccd6,#3a4556);border-radius:6px;background:light-dark(#fff,#1f2632);color:var(--ink);font:500 14px Inter;cursor:pointer}
+nav button:hover:not(:disabled){border-color:var(--blue)}
+nav button:disabled{opacity:.4;cursor:default}
+nav button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#pos{font:500 14px Inter;min-width:130px;text-align:center}
+</style>
+<nav>
+  <button id="first">Sampul</button>
+  <button id="tocb">Daftar isi</button>
+  <button id="prev" aria-label="Halaman sebelumnya">‹ Sebelumnya</button>
+  <span id="pos">Sampul</span>
+  <button id="next" aria-label="Halaman berikutnya">Berikutnya ›</button>
+  <button id="snd" aria-pressed="true" title="Suara membalik halaman">Suara: aktif</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+{
+const book = document.getElementById('book');
+const pages = [...book.querySelectorAll('.pg')];
+const N = pages.length;
+// [level, label, title, sheet index (0-based)]
+const toc = [
+  [1, '', 'Informasi Dokumen', 1, 'ii'],
+  [1, 'BAB I', 'Pendahuluan', 3, '1'],
+  [2, '1.1–1.3', 'Tujuan, pengguna, dan kebutuhan akses', 3, '1'],
+  [2, '1.4', 'Halaman Beranda', 4, '2'],
+  [2, '1.5', 'Ketentuan penilaian IKPA', 5, '3'],
+  [2, '1.6', 'Kategori nilai', 6, '4'],
+  [1, 'BAB II', 'Penggunaan oleh Satuan Kerja', 7, '5'],
+  [2, '2.1', 'Mencari nilai satuan kerja', 7, '5'],
+  [2, '2.2', 'Membaca rincian nilai', 8, '6'],
+  [2, '2.3', 'Rekomendasi peningkatan nilai', 9, '7'],
+  [2, '2.4', 'Statistik dan peringkat', 10, '8'],
+  [2, '2.5', 'Daftar nilai seluruh satker', 11, '9'],
+  [2, '2.6', 'Memilih periode', 12, '10'],
+  [2, '2.7', 'Asisten IKPA', 13, '11'],
+  [1, 'BAB III', 'Penggunaan oleh Petugas KPPN', 14, '12'],
+  [2, '3.1', 'Masuk ke aplikasi', 14, '12'],
+  [2, '3.2', 'Operator: mengunggah data IKPA', 15, '13'],
+  [2, '3.3', 'PIC: dashboard ringkasan', 16, '14'],
+  [2, '3.4', 'PIC: filter data dan indikator pengingat', 17, '15'],
+  [2, '3.5', 'PIC: rincian evaluasi satker', 18, '16'],
+  [2, '3.6', 'PIC: mengunduh laporan', 19, '17'],
+  [2, '3.7–3.8', 'Pengaturan akun dan keluar', 20, '18'],
+  [1, 'BAB IV', 'Penutup', 21, '19'],
+];
+document.getElementById('toc').innerHTML = toc.map(([l, n, t, p, pn]) =>
+  `<a class="lv${l}" data-p="${p}"><span>${n}</span><span>${t}</span><i></i><span>${pn}</span></a>`).join('');
+
+let pf = null, cur = 0;
+// page-turn sound (Web Audio; unlocked on the first tap or key press)
+let ac = null, on = true, last = -1;
+const buf = {};
+try { on = localStorage.getItem('ikpa-manual-sound') !== '0'; } catch (e) {}
+const sndBtn = document.getElementById('snd');
+const paintSnd = () => { sndBtn.textContent = on ? 'Suara: aktif' : 'Suara: mati'; sndBtn.setAttribute('aria-pressed', on); };
+paintSnd();
+try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+if (ac) for (const n of ['pt1', 'pt2', 'pt3', 'open'])
+  fetch('snd/' + n + '.mp3').then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(d => { buf[n] = d; }).catch(() => {});
+const unlock = () => { if (ac && ac.state === 'suspended') ac.resume().catch(() => {}); };
+for (const ev of ['pointerdown', 'touchstart', 'keydown']) addEventListener(ev, unlock, { capture: true, passive: true });
+const sound = kind => {
+  if (!on || !ac) return;
+  let n = kind;
+  if (kind === 'pt') { let k; do { k = 1 + Math.floor(Math.random() * 3); } while (k === last); last = k; n = 'pt' + k; }
+  const b = buf[n]; if (!b) return;
+  try {
+    const src = ac.createBufferSource(), g = ac.createGain();
+    src.buffer = b; src.playbackRate.value = 0.94 + Math.random() * 0.12; g.gain.value = kind === 'open' ? 0.8 : 0.9;
+    src.connect(g).connect(ac.destination); src.start();
+  } catch (e) {}
+};
+sndBtn.onclick = () => { on = !on; paintSnd(); try { localStorage.setItem('ikpa-manual-sound', on ? '1' : '0'); } catch (e) {} };
+const pos = document.getElementById('pos');
+const label = i => {
+  if (i === 0) return 'Sampul depan';
+  if (i >= N - 1) return 'Sampul belakang';
+  const land = pf && pf.getOrientation() === 'landscape';
+  return land ? `Halaman ${i + 1}–${i + 2} dari ${N}` : `Halaman ${i + 1} dari ${N}`;
+};
+const show = i => {
+  cur = i; pos.textContent = label(i);
+  document.getElementById('prev').disabled = i === 0;
+  document.getElementById('next').disabled = i >= N - 1;
+  try { localStorage.setItem('ikpa-manual-page', i); } catch (e) {}
+};
+const go = p => { if (pf) pf.flip(Math.max(0, Math.min(N - 1, p))); else pages[p]?.scrollIntoView({ behavior: 'smooth' }); };
+
+let start = 0;
+try { start = +(window.claude?.hot?.data?.page ?? localStorage.getItem('ikpa-manual-page') ?? 0) || 0; } catch (e) {}
+
+if (window.St && St.PageFlip) {
+  pf = new St.PageFlip(book, {
+    width: 500, height: 707, size: 'stretch',
+    minWidth: 140, maxWidth: 640, minHeight: 198, maxHeight: 905,
+    showCover: true, maxShadowOpacity: .35, mobileScrollSupport: false,
+    usePortrait: false, startPage: Math.min(start, N - 1), flippingTime: 800
+  });
+  pf.loadFromHTML(pages);
+  pf.on('flip', e => show(e.data));
+  pf.on('changeState', e => { if (e.data === 'flipping') sound(cur === 0 || cur === N - 1 ? 'open' : 'pt'); });
+  pf.on('changeOrientation', () => show(pf.getCurrentPageIndex()));
+  show(pf.getCurrentPageIndex());
+} else {
+  document.body.classList.add('flat');
+  pos.textContent = `${N} halaman`;
+}
+
+document.getElementById('prev').onclick = () => pf && pf.flipPrev();
+document.getElementById('next').onclick = () => pf && pf.flipNext();
+document.getElementById('first').onclick = () => go(0);
+document.getElementById('tocb').onclick = () => go(2);
+const tocEl = document.getElementById('toc');
+tocEl.addEventListener('click', e => { const a = e.target.closest('a[data-p]'); if (a) { e.stopPropagation(); go(+a.dataset.p); } }, true);
+for (const ev of ['mousedown', 'mouseup', 'touchstart', 'touchend', 'pointerdown', 'pointerup'])
+  tocEl.addEventListener(ev, e => { if (e.target.closest('a[data-p]')) e.stopPropagation(); });
+addEventListener('keydown', e => {
+  if (!pf) return;
+  if (e.key === 'ArrowRight') pf.flipNext();
+  if (e.key === 'ArrowLeft') pf.flipPrev();
+});
+window.claude?.hot?.snapshot?.(() => ({ page: cur }));
+}
+</script>
+</body>
+</html>

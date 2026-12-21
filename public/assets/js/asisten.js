@@ -111,27 +111,42 @@
 
     function sparkline(riwayat) {
         if (!riwayat || riwayat.length < 2) { return ''; }
-        var W = 360, H = 90, kiri = 8, kanan = 8, atas = 14, bawah = 22;
+        var sempit = window.innerWidth < 600;
+        var W = sempit ? 340 : 520, H = sempit ? 190 : 210, kiri = 34, kanan = 18, atas = 26, bawah = 26;
         var vals = riwayat.map(function (r) { return r.v; }).filter(function (v) { return v !== null; });
         if (vals.length < 2) { return ''; }
-        var lo = Math.floor(Math.min.apply(null, vals.concat([TARGET])) / 5) * 5 - 2;
-        var hi = Math.ceil(Math.max.apply(null, vals.concat([TARGET])) / 5) * 5 + 2;
+        var mn = Math.min.apply(null, vals.concat([TARGET])), mx = Math.max.apply(null, vals.concat([TARGET]));
+        var langkah = (mx - mn) > 40 ? 20 : ((mx - mn) > 15 ? 10 : 5);
+        var lo = Math.max(0, Math.floor(mn / langkah) * langkah);
+        var hi = Math.min(100, Math.ceil(mx / langkah) * langkah);
+        if (hi <= lo) { hi = lo + langkah; }
         var px = function (i) { return kiri + (W - kiri - kanan) * i / (riwayat.length - 1); };
         var py = function (v) { return atas + (H - atas - bawah) * (1 - (v - lo) / (hi - lo)); };
         var pts = riwayat.map(function (r, i) { return r.v === null ? null : [px(i), py(r.v), r]; }).filter(Boolean);
         var garis = pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
         var yt = py(TARGET).toFixed(1);
-        var s = '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Riwayat nilai IKPA satker">' +
-            '<line x1="' + kiri + '" x2="' + (W - kanan) + '" y1="' + yt + '" y2="' + yt + '" class="spark__target"/>' +
-            '<text x="' + (W - kanan) + '" y="' + (yt - 4) + '" text-anchor="end" class="spark__t">Target ' + TARGET + '</text>' +
+        var s = '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Riwayat nilai IKPA satker: ' +
+            esc(pts.map(function (p) { return p[2].l + ' ' + fmt(p[2].v); }).join(', ')) + '">';
+        // sumbu Y: garis bantu dan angka
+        for (var v = lo; v <= hi + 0.001; v += langkah) {
+            var y = py(v).toFixed(1);
+            s += '<line x1="' + kiri + '" x2="' + (W - kanan) + '" y1="' + y + '" y2="' + y + '" class="spark__grid"/>' +
+                '<text x="' + (kiri - 6) + '" y="' + (Number(y) + 3.5) + '" text-anchor="end" class="spark__y">' + v + '</text>';
+        }
+        s += '<line x1="' + kiri + '" x2="' + (W - kanan) + '" y1="' + yt + '" y2="' + yt + '" class="spark__target"/>' +
             '<polyline points="' + garis + '" class="spark__line"/>';
+        var tiapLabelX = Math.max(1, Math.ceil(pts.length / (sempit ? 4 : 7)));
         pts.forEach(function (p, i) {
-            s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" class="spark__pt"><title>' + esc(p[2].l) + ': ' + fmt(p[2].v) + '</title></circle>';
-            if (i === 0 || i === pts.length - 1 || pts.length <= 6) {
-                s += '<text x="' + p[0].toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? 'start' : (i === pts.length - 1 ? 'end' : 'middle')) + '" class="spark__x">' + esc(p[2].l) + '</text>';
+            var x = p[0].toFixed(1);
+            var anchor = i === 0 ? 'start' : (i === pts.length - 1 ? 'end' : 'middle');
+            var yLabel = p[1] - 9 < atas - 8 ? p[1] + 17 : p[1] - 9;
+            s += '<circle cx="' + x + '" cy="' + p[1].toFixed(1) + '" r="4" class="spark__pt"><title>' + esc(p[2].l) + ': ' + fmt(p[2].v) + '</title></circle>' +
+                '<text x="' + x + '" y="' + yLabel.toFixed(1) + '" text-anchor="' + anchor + '" class="spark__v' + (p[2].v < TARGET ? ' spark__v--warn' : '') + '">' + fmt(p[2].v) + '</text>';
+            if (i === 0 || i === pts.length - 1 || i % tiapLabelX === 0) {
+                s += '<text x="' + x + '" y="' + (H - 6) + '" text-anchor="' + anchor + '" class="spark__x">' + esc(p[2].l) + '</text>';
             }
         });
-        return s + '</svg>';
+        return s + '</svg><p class="spark__legend"><i></i> Garis putus-putus: target ' + TARGET + '</p>';
     }
 
     function listHtml(arr, ordered) {
@@ -141,17 +156,17 @@
 
     function barisIndikator(it) {
         if (!it.ada) {
-            return '<tr><td><span class="ik"><i class="bi ' + it.ikon + '"></i>' + esc(it.nama) + '</span></td><td>' + it.bobot + '%</td>' +
-                '<td colspan="3" class="muted">Data belum tersedia</td></tr>';
+            return '<tr><td class="c-nama"><span class="ik"><i class="bi ' + it.ikon + '"></i>' + esc(it.nama) + '</span></td><td class="c-bobot" data-label="Bobot">' + it.bobot + '%</td>' +
+                '<td colspan="3" class="c-penuh muted">Data belum tersedia</td></tr>';
         }
         var st = statusIndikator(it.nilai);
         var catatan = it.tanpaData ? '<small class="muted">Kemungkinan tidak ada transaksi (tidak dihitung)</small>' : '';
         return '<tr>' +
-            '<td><span class="ik"><i class="bi ' + it.ikon + '"></i>' + esc(it.nama) + '</span></td>' +
-            '<td>' + it.bobot + '%</td>' +
-            '<td><div class="score"><b>' + fmt(it.nilai) + '</b><div class="bar ' + (st.kelas === 'warn' ? 'bar--warn' : '') + '"><i style="width:' + clamp(it.nilai, 0, 100) + '%"></i></div></div>' + catatan + '</td>' +
-            '<td class="muted">' + fmt(it.rata) + '</td>' +
-            '<td><span class="badge badge--' + (it.tanpaData ? 'netral' : st.kelas) + '">' + (it.tanpaData ? 'Tidak dihitung' : st.teks) + '</span></td>' +
+            '<td class="c-nama"><span class="ik"><i class="bi ' + it.ikon + '"></i>' + esc(it.nama) + '</span></td>' +
+            '<td class="c-bobot" data-label="Bobot">' + it.bobot + '%</td>' +
+            '<td class="c-nilai" data-label="Nilai"><div class="score"><b>' + fmt(it.nilai) + '</b><div class="bar ' + (st.kelas === 'warn' ? 'bar--warn' : '') + '"><i style="width:' + clamp(it.nilai, 0, 100) + '%"></i></div></div>' + catatan + '</td>' +
+            '<td class="c-rata muted" data-label="Rata-rata satker">' + fmt(it.rata) + '</td>' +
+            '<td class="c-status" data-label="Status"><span class="badge badge--' + (it.tanpaData ? 'netral' : st.kelas) + '">' + (it.tanpaData ? 'Tidak dihitung' : st.teks) + '</span></td>' +
             '</tr>';
     }
 
@@ -183,7 +198,7 @@
             '<div class="rapor__id"><small>Rincian Nilai IKPA &middot; Periode ' + esc(D.periodeLabel) + '</small>' +
             '<h2 id="raporJudul">' + esc(s.nama) + '</h2>' +
             '<span class="mono">Kode satker ' + esc(s.kode) + '</span></div>' +
-            '<div class="rapor__skor"><div class="ring ' + (kurang ? 'ring--warn' : '') + '" style="--p:' + clamp(s.nilai, 0, 100) + '"><span>' + fmt(s.nilai) + '</span></div>' +
+            '<div class="rapor__skor"><div class="ring ring--kat-' + a.kategori.kode.toLowerCase() + '" style="--p:' + clamp(s.nilai, 0, 100) + '"><span>' + fmt(s.nilai) + '</span></div>' +
             '<div class="rapor__meta"><span class="badge badge--kat-' + a.kategori.kode.toLowerCase() + '">Kategori ' + a.kategori.kode + ' &middot; ' + esc(a.kategori.nama) + '</span>' +
             '<small>Peringkat <b>' + s.peringkat + '</b> dari ' + R.jumlah + ' satker</small></div></div>' +
             '</div>';
@@ -212,8 +227,8 @@
         html += '<h3 class="rapor__h"><i class="bi bi-list-check"></i> Nilai Tiap Indikator</h3>' +
             '<div class="table-wrap"><table class="rapor__tbl"><thead><tr><th>Indikator</th><th>Bobot</th><th>Nilai</th><th>Rata-rata satker</th><th>Status</th></tr></thead><tbody>' +
             a.items.map(barisIndikator).join('') +
-            '<tr class="sub"><td><span class="ik"><i class="bi ' + DISP.ikon + '"></i>Dispensasi SPM</span></td><td>pengurang</td>' +
-            '<td colspan="3">' + (a.disp === null || a.disp === undefined ? '<span class="muted">Data belum tersedia</span>' : '<b>' + fmt(a.disp) + '</b> poin dikurangkan dari nilai akhir') + '</td></tr>' +
+            '<tr class="sub"><td class="c-nama"><span class="ik"><i class="bi ' + DISP.ikon + '"></i>Dispensasi SPM</span></td><td class="c-bobot" data-label="Bobot">pengurang</td>' +
+            '<td colspan="3" class="c-penuh">' + (a.disp === null || a.disp === undefined ? '<span class="muted">Data belum tersedia</span>' : '<b>' + fmt(a.disp) + '</b> poin dikurangkan dari nilai akhir') + '</td></tr>' +
             '</tbody></table></div>' +
             '<div class="ringkasan4">' +
                 '<div><small>Nilai total</small><b>' + fmt(s.total) + '</b></div>' +
