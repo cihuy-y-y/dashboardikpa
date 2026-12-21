@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
 
 /**
  * Memasukkan baris-baris hasil baca Excel ke tabel monitoring_ikpa.
@@ -44,7 +45,7 @@ class IkpaImporter
      */
     public static function import(array $rows, string $periode): array
     {
-        $kolom = array_merge(['periode'], array_values(self::KOLOM_TEKS), array_values(self::KOLOM_ANGKA));
+        $kolom = array_merge(['periode'], array_values(self::KOLOM_TEKS), array_values(self::KOLOM_ANGKA), ['tanggal_upload']);
 
         // Kolom yang diperbarui jika kombinasi (periode + kode_satker) sudah ada
         $kolomUpdate = array_diff($kolom, ['periode', 'kode_satker']);
@@ -52,7 +53,7 @@ class IkpaImporter
         $sql = 'INSERT INTO monitoring_ikpa (' . implode(', ', $kolom) . ') VALUES ('
             . implode(', ', array_fill(0, count($kolom), '?')) . ') ON DUPLICATE KEY UPDATE '
             . implode(', ', array_map(fn ($k) => "$k = VALUES($k)", $kolomUpdate))
-            . ', tanggal_upload = CURRENT_TIMESTAMP';
+            ;
 
         $hasil = ['baru' => 0, 'diperbarui' => 0, 'sama' => 0, 'galat' => []];
 
@@ -74,6 +75,8 @@ class IkpaImporter
             foreach (self::KOLOM_ANGKA as $i => $nama) {
                 $nilai[] = self::angka($row[$i] ?? null);
             }
+
+            $nilai[] = Carbon::now(config('app.timezone', 'Asia/Jakarta'))->format('Y-m-d H:i:s');
 
             try {
                 $affected = DB::affectingStatement($sql, $nilai);

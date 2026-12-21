@@ -48,16 +48,16 @@
                 <div class="row">
                     <div class="col-md-3">
                         <label class="form-label">Tahun</label>
-                        <select class="form-select" name="tahun" required>
+                        <select class="form-select" id="tahun-upload" name="tahun" required>
                             <option value="">-- Pilih Tahun --</option>
                             @foreach ($daftarTahun as $th)
-                                <option value="{{ $th }}" {{ (string) old('tahun') === (string) $th ? 'selected' : '' }}>{{ $th }}</option>
+                                <option value="{{ $th }}" {{ (string) old('tahun', now(config('app.timezone', 'Asia/Jakarta'))->format('Y')) === (string) $th ? 'selected' : '' }}>{{ $th }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div class="col-md-3">
                         <label class="form-label">Bulan</label>
-                        <select class="form-select" name="bulan" required>
+                        <select class="form-select" id="bulan-upload" name="bulan" required>
                             <option value="">-- Pilih Bulan --</option>
                             @foreach (['01' => 'Januari', '02' => 'Februari', '03' => 'Maret', '04' => 'April', '05' => 'Mei', '06' => 'Juni', '07' => 'Juli', '08' => 'Agustus', '09' => 'September', '10' => 'Oktober', '11' => 'November', '12' => 'Desember'] as $kode => $nama)
                                 <option value="{{ $kode }}" {{ old('bulan') === $kode ? 'selected' : '' }}>{{ $kode }} - {{ $nama }}</option>
@@ -67,10 +67,11 @@
                     <div class="col-md-4">
                         <label class="form-label">File Excel</label>
                         <input type="file" class="form-control" name="file" accept=".xlsx,.xls" required>
+                        <small class="text-muted">Nama file wajib memuat periode, contoh: IKPA_2026-12.xlsx atau IKPA_Desember.xlsx.</small>
                     </div>
-                    <div class="col-md-2 d-grid">
+                    <div class="col-md-2">
                         <label class="form-label">&nbsp;</label>
-                        <button type="submit" class="btn btn-primary" name="submit">
+                        <button type="submit" class="btn btn-primary w-100" name="submit">
                             <i class="bi bi-upload"></i>
                             Upload
                         </button>
@@ -103,7 +104,7 @@
                                 <td>{{ formatLabelPeriode($row->periode) }}</td>
                                 <td>{{ $row->nama_file }}</td>
                                 <td>{{ $row->jumlah_data ?: '-' }}</td>
-                                <td>{{ date('d M Y H:i', strtotime($row->tanggal_upload)) }}</td>
+                                <td>{{ \Carbon\Carbon::parse($row->tanggal_upload, config('app.timezone', 'Asia/Jakarta'))->timezone(config('app.timezone', 'Asia/Jakarta'))->format('d M Y H:i') }} WIB</td>
                                 <td>
                                     <form method="POST" action="{{ route('upload.destroy', $row->periode) }}"
                                           onsubmit="return confirm('Yakin ingin menghapus seluruh data periode {{ formatLabelPeriode($row->periode) }} ?')">
@@ -126,4 +127,28 @@
             </div>
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tahunSelect = document.getElementById('tahun-upload');
+            const bulanSelect = document.getElementById('bulan-upload');
+            const tahunSekarang = Number(@json(now(config('app.timezone', 'Asia/Jakarta'))->format('Y')));
+            const bulanSekarang = Number(@json($bulanMaksimal));
+
+            function aturBulanMaksimal() {
+                const tahunDipilih = Number(tahunSelect.value);
+                Array.from(bulanSelect.options).forEach(function (option) {
+                    if (!option.value) return;
+                    option.disabled = tahunDipilih > tahunSekarang ||
+                        (tahunDipilih === tahunSekarang && Number(option.value) > bulanSekarang);
+                });
+                if (bulanSelect.selectedOptions.length && bulanSelect.selectedOptions[0].disabled) {
+                    bulanSelect.value = '';
+                }
+            }
+
+            tahunSelect.addEventListener('change', aturBulanMaksimal);
+            aturBulanMaksimal();
+        });
+    </script>
 @endsection
