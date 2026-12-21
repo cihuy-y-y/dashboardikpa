@@ -88,7 +88,7 @@
                 <b>Dashboard IKPA</b> dibangun untuk membantu KPPN Solok memantau perkembangan Indikator Kinerja
                 Pelaksanaan Anggaran setiap satuan kerja, yang sebelumnya diolah manual dari beberapa file Excel.
                 Website ini dikembangkan oleh <b>Kelompok 6 Program Studi Sistem Informasi, Fakultas Sains dan Teknologi,
-                UIN Imam Bonjol Padang</b> dengan metode <b>Prototype</b>, dari September hingga Desember 2026.
+                UIN Imam Bonjol Padang</b> dengan metode <b>Agile Scrum</b>, dari September hingga Desember 2026.
             </p>
         </div>
 
